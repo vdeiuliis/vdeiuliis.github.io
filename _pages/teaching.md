@@ -8,7 +8,7 @@ author_profile: true
 Current courses
 ------
 
-### Fondamenti di Automatica (Fundamentals of Control Systems) — 6 CFU
+### [Fondamenti di Automatica](https://www.uniroma5.it/insegnamenti/0092606INGINF04) (Fundamentals of Control Systems) — 6 CFU
 *San Raffaele University of Rome* · B.Sc. in Biomedical Engineering · in Italian
 
 An introductory course on the fundamentals of systems and control theory.
