@@ -57,18 +57,20 @@ window.MathJax = {
 <main class="content" id="content">
 <article class="chapter">
 <h1 class="chap" id="top"><span class="chapnum">Chapter 7</span><span class="chaptitle">Towards subspace identification: the Ho&ndash;Kalman realization</span></h1>
-<p>We now move towards state-space models, i.e. methods that allow one to estimate LTI
+<p>We now move towards identification of state-space models, by studying methods that allow one to estimate LTI
 discrete-time state-space models directly from data. The first step is a classical
-<em>deterministic realization</em> methodology: the Ho&ndash;Kalman method, which produces an
-<em>exact</em> state-space model starting from a particular kind of input&ndash;output data,
-the impulse response (B.&nbsp;L.&nbsp;Ho and R.&nbsp;E.&nbsp;Kalman, &ldquo;Effective construction of linear
-state-variable models from input/output functions&rdquo;, 1966 [<a class="cite" href="references.html#bib-HoKalman" data-cite="HoKalman">10</a>]). Its SVD-based
-version, due to Kung [<a class="cite" href="references.html#bib-Kung" data-cite="Kung">11</a>], contains all the ideas of the subspace methods of
+<em>deterministic realization</em> methodology: the Ho&ndash;Kalman method [<a class="cite" href="references.html#bib-HoKalman" data-cite="HoKalman">10</a>], which produces an
+<em>exact</em> state-space model starting from a particular kind of input&ndash;output data in a deterministic setting,
+the impulse response. Its SVD-based
+version, due to Kung [<a class="cite" href="references.html#bib-Kung" data-cite="Kung">11</a>], contains all the ideas of the more general subspace methods discussed in
 Chapter&nbsp;<a class="xref" href="ch8.html" data-ref="ch:moesp">8</a>.</p>
-<p>The problem is: given \(N\) input&ndash;output samples \(\{u(k),y(k)\}_{k=0}^{N-1}\), find
-\(\{A,B,C,D\}\) for the system, up to a change of coordinates. What we are starting from is
-the <em>impulse response</em> of the system (a black-box LTI model, initially at rest,
-\(x(0)=0\), excited by \(u(k)=\delta(k)\)).</p>
+<p>The problem we solve in this chapter is described as follows: given \(N\) input&ndash;output samples \(\{u(k),y(k)\}_{k=0}^{N-1}\), find a state-space model
+\(\{A,B,C,D\}\) for the system, along with the order of its minimal realization \(n\), up to a change of coordinates.</p>
+<p>In Sections&nbsp;<a class="xref" href="#sec-hk-siso" data-ref="sec:hk-siso">7.1</a>, <a class="xref" href="#sec-hk-mimo" data-ref="sec:hk-mimo">7.2</a> and <a class="xref" href="#sec-hk-noise" data-ref="sec:hk-noise">7.3</a> we use a particular class of input signals
+(impulsive inputs) and work on the corresponding output produced by the system, i.e. the
+<em>impulse response</em>; general input sequences are considered in Section&nbsp;<a class="xref" href="#sec-hk-general" data-ref="sec:hk-general">7.4</a>. We
+assume that the initial state is zero, \(x(0)=0\), and, at first, that the input&ndash;output data
+are measured exactly; this assumption is relaxed in Section&nbsp;<a class="xref" href="#sec-hk-noise" data-ref="sec:hk-noise">7.3</a>.</p>
 <h2 id="sec-hk-siso" class="sec"><span class="secnum">7.1</span> The SISO case</h2>
 <p>Let us start from the SISO case, \(p=q=1\):</p>
 <div class="eq">\[
@@ -76,28 +78,27 @@ the <em>impulse response</em> of the system (a black-box LTI model, initially at
   x(k+1)&amp;=Ax(k)+Bu(k),\\ y(k)&amp;=Cx(k)+Du(k),
 \end{aligned}\right.\qquad x(k)\in\R^n,\ u(k)\in\R,\ y(k)\in\R .
 \]</div>
-<p>With \(u(k)=\delta(k)\) (\(\delta(0)=1\), \(\delta(k)=0\) otherwise) and \(x(0)=0\) the output is the
-impulse response</p>
+<p>We choose an impulsive input signal \(u(k)=\delta(k)\), that is \(\delta(0)=1\), and \(\delta(k)=0\) for \(k &gt; 0\). The system starts at resting conditions, \(x(0)=0\). The output is then given by the impulse response</p>
 <div class="eq">\[
   y(k)=w(k)=\begin{cases}D,&amp;k=0,\\ CA^{k-1}B,&amp;k&gt;0.\end{cases}
 \]</div>
-<p>The training dataset is \(\{\delta(k),w(k)\}_{k=0}^{N-1}\), and we want
-\(\{\delta(k),w(k)\}_{k=0}^{N-1}\mapsto\{A,B,C,D\}\) up to a change of coordinates. Obviously
-\(w(0)=D\), while \(w(k)=CA^{k-1}B\) for \(k&gt;0\) (the <em>Markov parameters</em>).</p>
-<p><strong class="runin">The Hankel matrix of the impulse response.</strong>  Arrange the Markov parameters in
+<p>The training dataset is \(\{\delta(k),w(k)\}_{k=0}^{N-1}\). The realization problem becomes then to solve the association
+\(\{\delta(k),w(k)\}_{k=0}^{N-1}\mapsto\{n,A,B,C,D\}\) up to a change of coordinates. Obviously
+\(w(0)=D\). The values \(w(k)=CA^{k-1}B\) for \(k&gt;0\) are called <em>Markov parameters</em> of the system.</p>
+<p><strong class="runin">The Hankel matrix of the impulse response.</strong>  We proceed by arranging the Markov parameters in
 the <em>Hankel matrix</em> (constant along the anti-diagonals)</p>
 <div class="eq" id="eq-hankel">\[H_{s,\ell}=\bmat{w(1)&amp;w(2)&amp;\cdots&amp;w(\ell)\\ w(2)&amp;w(3)&amp;\cdots&amp;w(\ell+1)\\ \vdots&amp;\vdots&amp;\ddots&amp;\vdots\\ w(s)&amp;w(s+1)&amp;\cdots&amp;w(s+\ell-1)}
   =\bmat{CB&amp;CAB&amp;\cdots&amp;CA^{\ell-1}B\\ CAB&amp;CA^2B&amp;\cdots&amp;CA^{\ell}B\\ \vdots&amp;\vdots&amp;&amp;\vdots\\ CA^{s-1}B&amp;CA^sB&amp;\cdots&amp;CA^{s+\ell-2}B}. \tag{7.1}\]</div>
 <p>Here \(s\) (number of rows) and \(\ell\) (number of columns) are two parameters that can be
 chosen by the user, with \(s+\ell-1\le N-1\) (i.e. \(s+\ell\le N\)) so that all the entries are
-available, but with the assumption that</p>
+available. The choice makes the fundamental assumption that<sup class="fn"><a class="fnref" id="fnref-1" href="#fn-1">1</a></sup></p>
 <div class="eq">\[
   s&gt;n,\qquad \ell\ge n,
 \]</div>
-<p>where \(n\) is the (unknown) order of the minimal system. (The strict inequality \(s&gt;n\) is
-needed for the computation of \(A\) below; choosing \(s=\ell\) gives a &ldquo;symmetric&rdquo; Hankel
-matrix and, with the balanced choice below, a balanced realization.) The fundamental
-observation is that the Hankel matrix <em>factorizes</em>:</p>
+<p>where \(n\) is the (unknown) order of the minimal system.</p>
+<p>It has to be formally remarked that the equality among the two matrices in <a class="xref" href="#eq-hankel" data-ref="eq:hankel">(7.1)</a> only holds under the assumption of exactness of data. That is, the <em>measured</em> impulse response samples \(w(k)\) match the analytic expressions given by the Markov parameters \(CA^{k-1}B\) only if they are the exact measurements of an impulse response collected on a system that admits an LTI model.</p>
+<p>The fundamental
+observation behind the Ho-Kalman method is that the Hankel matrix <em>factorizes</em> in:</p>
 <div class="eq" id="eq-hankel-fact">\[H_{s,\ell}=\underbrace{\bmat{C\\ CA\\ \vdots\\ CA^{s-1}}}_{\Obs_s}\cdot\underbrace{\bmat{B&amp;AB&amp;\cdots&amp;A^{\ell-1}B}}_{\Rch_\ell}, \tag{7.2}\]</div>
 <p>where \(\Obs_s\) is the <em>extended observability matrix</em> and \(\Rch_\ell\) the
 <em>extended reachability matrix</em>. If the system is minimal (reachable and observable)
@@ -116,7 +117,8 @@ system (which produced the impulse response), and by Corollary&nbsp;<a class="xr
   H_{s,\ell}=U\Sigma V\T=\bmat{U_n&amp;\bar U_n}\bmat{\Sigma_n&amp;0\\0&amp;0}\bmat{V_n\T\\ \bar V_n\T}=U_n\Sigma_nV_n\T ,
 \]</div>
 <p>with \(U_n\in\R^{s\times n}\), \(\Sigma_n\in\R^{n\times n}\), \(V_n\in\R^{\ell\times n}\) all of rank \(n\),
-and \(\Im(\Obs_s)=\Im(U_n)\) (because \(\rank(\Obs_s)=\rank(U_n)=n\)). The factorization
+and \(\Im(U_n)=\Im(H_{s,\ell})=\Im(\Obs_s)\) (the first equality is a property of the SVD,
+Chapter&nbsp;<a class="xref" href="ch3.html" data-ref="ch:svd">3</a>, the second is the keybox above). The factorization
 <a class="xref" href="#eq-hankel-fact" data-ref="eq:hankel-fact">(7.2)</a> is not unique: for any nonsingular \(T\),</p>
 <div class="eq">\[
   \Obs_sT=\bmat{CT\\ CT\,T^{-1}AT\\ CT\,(T^{-1}AT)^2\\ \vdots}=\bmat{C\\ CA\\ CA^2\\ \vdots}T,
@@ -128,10 +130,10 @@ and \(\Im(\Obs_s)=\Im(U_n)\) (because \(\rank(\Obs_s)=\rank(U_n)=n\)). The facto
 matrices \(T^{-1}AT\), \(T^{-1}B\), \(CT\), \(D\), and \(H_{s,\ell}=(\Obs_sT)(T^{-1}\Rch_\ell)\). Now observe that</p>
 <div class="eq">\[
   H_{s,\ell}=\Obs_s\Rch_\ell=\underbrace{U_n}_{\Obs_sT}\ \underbrace{\Sigma_nV_n\T}_{T^{-1}\Rch_\ell},
-  \qquad\text{but also, you may choose}\qquad
+  \qquad\text{but also, one may choose}\qquad
   H_{s,\ell}=\underbrace{U_n\Sigma_n}_{\Obs_sT}\ \underbrace{V_n\T}_{T^{-1}\Rch_\ell},
 \]</div>
-<p>and every choice corresponds to a different state basis. A <em>balanced</em> choice is</p>
+<p>and every choice corresponds to a different state basis. A <em>balanced</em> choice for the SVD factorization of \(H_{s,\ell}\) is</p>
 <div class="eq" id="eq-balanced">\[H_{s,\ell}=\underbrace{U_n\Sigma_n^{1/2}}_{L\,=\,\Obs_sT}\cdot\underbrace{\Sigma_n^{1/2}V_n\T}_{P\,=\,T^{-1}\Rch_\ell},
   \qquad \Sigma_n^{1/2}=\diag(\sqrt{\sigma_1},\dots,\sqrt{\sigma_n}). \tag{7.3}\]</div>
 <p><strong class="runin">Extracting the system matrices.</strong>  Since \(L=\Obs_s\) and \(P=\Rch_\ell\) (up to the
@@ -139,36 +141,56 @@ same change of coordinates, which we now drop from the notation),</p>
 <div class="eq">\[
   L=\bmat{C\\ CA\\ \vdots\\ CA^{s-1}},\qquad P=\bmat{B&amp;AB&amp;\cdots&amp;A^{\ell-1}B},
 \]</div>
-<p>so that \(C\) is the first row of \(L\) and \(B\) is the first column of \(P\):</p>
+<p>so that \(C\) is the first row of \(L\) and \(B\) is the first column of \(P\). We write, in MATLAB notation<sup class="fn"><a class="fnref" id="fnref-2" href="#fn-2">2</a></sup>, that:</p>
 <div class="eq">\[
-  C=L(1,:),\qquad B=P(:,1)
+  C=L(1,:),\qquad B=P(:,1).
 \]</div>
-<p>(MATLAB notation: first row and all columns; all rows and first column).
-To understand how to extract \(A\), have a look at \(L\). For instance with \(s=3\),
-\(L=\bmat{C\\CA\\CA^2}\) and \(\bmat{C\\CA}A=\bmat{CA\\CA^2}\). In general, defining</p>
+<p>To understand how to extract \(A\), have a look at \(L\), i.e. at the shift structure of the observability matrix \(\Obs_s\). We can exploit its shape to notice that:</p>
+<div class="eq">\[
+\bmat{C\\ CA\\ \vdots\\ CA^{s-2}} A = \bmat{CA\\ CA^2 \\  \vdots\\ CA^{s-1}}.
+\]</div>
+<p>Then, defining its upper and lower parts as:</p>
 <div class="eq">\[
   L^{\up}=\bmat{C\\ CA\\ \vdots\\ CA^{s-2}}=L(1\!:\!s-1,:),\qquad
-  L^{\dn}=\bmat{CA\\ \vdots\\ CA^{s-1}}=L(2\!:\!s,:),
+  L^{\dn}=\bmat{CA\\ CA^2 \\ \vdots\\ CA^{s-1}}=L(2\!:\!s,:),
 \]</div>
 <p>(\(L\) without its last row, and without its first row) we have the <em>shift-invariance
 property</em></p>
 <div class="eq">\[
-  \boxed{L^{\up}A=L^{\dn}}\qquad\implies\qquad A=\bigl(L^{\up\mathsf T}L^{\up}\bigr)^{-1}L^{\up\mathsf T}L^{\dn}=(L^{\up})\pinvsym L^{\dn},
+  \boxed{L^{\up}A=L^{\dn}} 
+\]</div>
+<p>from which we can obtain \(A\) as follows:</p>
+<div class="eq">\[
+A=\bigl(L^{\up\mathsf T}L^{\up}\bigr)^{-1}L^{\up\mathsf T}L^{\dn}=(L^{\up})\pinvsym L^{\dn},
 \]</div>
 <p>where \(L^{\up}=\Obs_{s-1}\) has full column rank \(n\) because \(s-1\ge n\).</p>
 <div class="box algobox" id="alg-hk-siso"><div class="box-title">Algorithm 7.1: Ho&ndash;Kalman method, SISO (Kung&rsquo;s SVD-based version)</div><div class="box-body"><p><strong>Input:</strong> impulse response samples \(\{w(0),\dots,w(N-1)\}\); \(s,\ell\) with \(s&gt;n\),
 \(\ell\ge n\), \(s+\ell\le N\).</p>
-<ol><li><p>\(D=w(0)\).</p></li><li><p>Build the Hankel matrix \(H_{s,\ell}\) in <a class="xref" href="#eq-hankel" data-ref="eq:hankel">(7.1)</a>; from the theory
-      \(\rank(H_{s,\ell})=n\).</p></li><li><p>Compute the SVD \(H_{s,\ell}=U_n\Sigma_nV_n\T=U_n\Sigma_n^{1/2}\,\Sigma_n^{1/2}V_n\T\).</p></li><li><p>Define \(L=U_n\Sigma_n^{1/2}\) (\(=\Obs_s\) up to a change of coordinates) and
-      \(P=\Sigma_n^{1/2}V_n\T\) (\(=\Rch_\ell\) up to the same change of coordinates).</p></li><li><p>\(C=L(1,:)\), \(\;B=P(:,1)\), \(\;A=(L^{\up})\pinvsym L^{\dn}\) with \(L^{\up}=L(1\!:\!s-1,:)\),
+<ol><li><p>\(D=w(0)\).</p></li><li><p>Build the Hankel matrix \(H_{s,\ell}\) in <a class="xref" href="#eq-hankel" data-ref="eq:hankel">(7.1)</a>;</p></li><li><p>Compute the SVD \(H_{s,\ell}=U_n\Sigma_nV_n\T=U_n\Sigma_n^{1/2}\,\Sigma_n^{1/2}V_n\T\), where \(n = \rank(H_{s,\ell})\);</p></li><li><p>Define \(L=U_n\Sigma_n^{1/2}\) (\(=\Obs_s\) up to a change of coordinates) and
+      \(P=\Sigma_n^{1/2}V_n\T\) (\(=\Rch_\ell\) up to the same change of coordinates).</p></li><li><p>Extract \(C=L(1,:)\), \(\;B=P(:,1)\), and solve \(\;A=(L^{\up})\pinvsym L^{\dn}\) with \(L^{\up}=L(1\!:\!s-1,:)\),
       \(L^{\dn}=L(2\!:\!s,:)\).</p></li></ol></div></div>
 <div class="box example" id="example-7-1"><div class="box-title">Example 7.1: a first-order system by hand</div><div class="box-body"><p>Let \(w(0)=0\) and \(w(k)=0.5^{k-1}\) for \(k\ge1\) (so \(D=0\)). With \(s=\ell=2\),
 \(H_{2,2}=\bmat{1&amp;0.5\\0.5&amp;0.25}\) has rank one (\(n=1\)), \(\sigma_1=1.25\) and
 \(u_1=v_1=\tfrac1{\sqrt5}(2,1)\T\). Then \(L=u_1\sqrt{\sigma_1}=(1,0.5)\T\),
 \(P=\sqrt{\sigma_1}v_1\T=(1,0.5)\), so \(C=1\), \(B=1\), and \(L^{\up}A=L^{\dn}\) reads \(1\cdot A=0.5\):
 \(A=0.5\). Indeed \(CA^{k-1}B=0.5^{k-1}\).</p></div></div>
+<p><strong class="runin">The choice \(s=\ell\).</strong>  In the SISO case the entry \((i,j)\) of \(H_{s,\ell}\) is
+\(w(i+j-1)\), which depends only on \(i+j\): for \(s=\ell\) the Hankel matrix is square and
+<em>symmetric</em>, \(H_{s,s}=H_{s,s}\T\). By the spectral theorem (Theorem&nbsp;<a class="xref" href="ch2.html#thm-spectral" data-ref="thm:spectral">2.10</a>),
+\(H_{s,s}=Q\Lambda Q\T\) with \(Q\) orthogonal; its SVD is therefore obtained with \(U=Q\),
+\(\sigma_i=|\lambda_i|\) and \(v_i=\pm u_i\) (the sign of \(\lambda_i\)), i.e. \(V_n=U_nS\) with
+\(S=\diag(\pm1)\). Then \(P=\Sigma_n^{1/2}V_n\T=S\,L\T\): the realization satisfies \(B=S\,C\T\)
+and, since also the shifted Hankel matrix \(LAP\) (entries \(w(i+j)\)) is symmetric,
+\(AS=(AS)\T\), i.e. \(A=SA\T S\) (a <em>sign-symmetric</em> realization). When all the \(\lambda_i\)
+are positive, \(S=I\), \(A\) is symmetric and \(B=C\T\) (as in the example above, where \(B=C=1\)).
+Moreover, with the balanced choice <a class="xref" href="#eq-balanced" data-ref="eq:balanced">(7.3)</a>, \(L\T L=PP\T=\Sigma_n\): for \(s=\ell\) the
+identified realization is balanced over a finite horizon (Exercise&nbsp;<a class="xref" href="#exe-hk-gramians" data-ref="exe:hk-gramians">7.3</a> and the
+advanced topic at the end of the chapter). In the MIMO case (Section&nbsp;<a class="xref" href="#sec-hk-mimo" data-ref="sec:hk-mimo">7.2</a>) the block
+Hankel matrix with \(s=\ell\) is square only if \(p=q\), and symmetric only if all the \(W(k)\) are
+symmetric, so the sign symmetry is in general specific to SISO systems.</p>
 <h2 id="sec-hk-mimo" class="sec"><span class="secnum">7.2</span> The MIMO case</h2>
-<p>What about the MIMO case, with \(p\) inputs and \(q\) outputs? Now</p>
+<p>Solving the MIMO case, with \(p\) inputs and \(q\) outputs, does not pose particular problems. 
+In the MIMO case, the impulse response of the system is fully characterized by the matrix:</p>
 <div class="eq">\[
   W(k)=\bmat{w_{11}(k)&amp;\cdots&amp;w_{1p}(k)\\ \vdots&amp;&amp;\vdots\\ w_{q1}(k)&amp;\cdots&amp;w_{qp}(k)}\in\R^{q\times p},
   \qquad W(k)=\begin{cases}D,&amp;k=0,\\ CA^{k-1}B,&amp;k&gt;0,\end{cases}
@@ -192,30 +214,28 @@ matrices \(L\) and \(P\) now have a block structure:</p>
   \qquad
   P=\bigl[\underbrace{B}_{p\text{ col.}}\ \underbrace{AB}_{p\text{ col.}}\ \cdots\ \underbrace{A^{\ell-1}B}_{p\text{ col.}}\bigr]\in\R^{n\times\ell p},
 \]</div>
-<p>so \(C\) is the first <em>block</em> row of \(L\) (\(q\) rows), \(B\) the first block column of \(P\)
-(\(p\) columns), and the shift invariance acts on block rows. The SISO algorithm is the special
-case \(p=q=1\) of the following one.</p>
+<p>so \(C\) is the first <em>block</em> row of \(L\) (first \(q\) rows), \(B\) the first block column of \(P\)
+(first \(p\) columns), and the shift invariance of the observability matrix (and of \(L\)) acts on block rows. The SISO algorithm is the special
+case \(p=q=1\) of the following one, which holds for the general MIMO case.</p>
 <div class="box algobox" id="alg-hk-mimo"><div class="box-title">Algorithm 7.2: Ho&ndash;Kalman method, MIMO (general case)</div><div class="box-body"><p><strong>Input:</strong> Markov parameters \(\{W(0),\dots,W(N-1)\}\), \(W(k)\in\R^{q\times p}\); \(s&gt;n\),
 \(\ell\ge n\), \(s+\ell\le N\).</p>
 <ol><li><p>\(D=W(0)\).</p></li><li><p>Build the block Hankel matrix \(H_{s,\ell}\in\R^{sq\times\ell p}\) and compute its SVD
-      \(H_{s,\ell}=U_n\Sigma_n^{1/2}\,\Sigma_n^{1/2}V_n\T\) (inspect the singular values to choose \(n\)).</p></li><li><p>\(L=U_n\Sigma_n^{1/2}\) (\(=\Obs_sT\)), \(\;P=\Sigma_n^{1/2}V_n\T\) (\(=T^{-1}\Rch_\ell\)).</p></li><li><p>\(C=L(1\!:\!q,:)\), \(\;B=P(:,1\!:\!p)\).</p></li><li><p>\(A=(L^{\up})\pinvsym L^{\dn}\), with \(L^{\up}=L(1\!:\!(s-1)q,:)\) and \(L^{\dn}=L(q+1\!:\!sq,:)\),
-      from \(\bmat{C\\ \vdots\\ CA^{s-2}}A=\bmat{CA\\ \vdots\\ CA^{s-1}}\).</p></li></ol></div></div>
+      \(H_{s,\ell}=U_n\Sigma_n^{1/2}\,\Sigma_n^{1/2}V_n\T\) (inspect the singular values to choose \(n\)).</p></li><li><p>\(L=U_n\Sigma_n^{1/2}\) (\(=\Obs_sT\)), \(\;P=\Sigma_n^{1/2}V_n\T\) (\(=T^{-1}\Rch_\ell\)).</p></li><li><p>Extract \(C=L(1\!:\!q,:)\), and \(\;B=P(:,1\!:\!p)\).</p></li><li><p>Solve \(A=(L^{\up})\pinvsym L^{\dn}\), with \(L^{\up}=L(1\!:\!(s-1)q,:)\) and \(L^{\dn}=L(q+1\!:\!sq,:)\).</p></li></ol></div></div>
 <div class="thm thm-remark" id="remark-7-1"><p><span class="thm-head"><span class="thm-name">Remark 7.1</span>.</span> In the MIMO case the conditions \(s&gt;n\), \(\ell\ge n\) are sufficient but not necessary: it is
 enough that \(\Obs_{s-1}\) and \(\Rch_\ell\) have rank \(n\), i.e. that \(s-1\) and \(\ell\) are at least
 the observability and reachability indices of the system, which can be much smaller than
 \(n\) when \(q,p&gt;1\).</p></div>
 <h2 id="sec-hk-noise" class="sec"><span class="secnum">7.3</span> Noisy impulse responses: SVD truncation</h2>
-<p>Little tweaks to the standard Ho&ndash;Kalman method make it usable with real data. If the
-samples \(w(0),\dots,w(N-1)\) are (slightly) affected by errors, \(D=w(0)\) will contain some error, and
-you cannot be sure that \(\rank(H_{s,\ell})=n\): in general the noisy Hankel matrix has full
-rank. Still, since we have to work on \(H_{s,\ell}\) using the SVD, we <em>inspect the
+<p>Little tweaks to the standard Ho&ndash;Kalman method make it usable with real data, if the
+samples \(w(0),\dots,w(N-1)\) are (slightly) affected by errors. In this scenario, the estimate \(D=w(0)\) carries the whole error on \(w(0)\): this sample does
+not enter the Hankel matrix, so the SVD truncation described below cannot reduce its error
+(only averaging over repeated experiments can).
+The most relevant consequence of errors is that, in general, \(\rank(H_{s,\ell})\not=n\): the noisy Hankel matrix is expected to have full rank. Still, since we have to work on \(H_{s,\ell}\) using the SVD, we can <em>inspect the
 singular values</em> of \(H_{s,\ell}\) and try to estimate what the most likely order of the true
 system is (Section&nbsp;<a class="xref" href="ch3.html#sec-numrank" data-ref="sec:numrank">3.4</a>). If, say, \(\sigma_1,\dots,\sigma_5\) are large and
-\(\sigma_6\approx\sigma_7\approx\cdots\approx0\), you can assume that you are not going to have
-huge errors estimating a fifth-order model: truncate the SVD to \(n=5\) and proceed with the
-algorithm. By Theorem&nbsp;<a class="xref" href="ch3.html#thm-eym" data-ref="thm:eym">3.2</a>, \(U_n\Sigma_nV_n\T\) is the best rank-\(n\) approximation of the
-noisy Hankel matrix. (It is no longer exactly Hankel, which is why the realization is only
-approximate.)</p>
+\(\sigma_6\approx\sigma_7\approx\cdots\approx0\), one can assume that a fifth-order model can produce a good approximation. This leads to the idea of truncating the SVD to \(n=5\) and proceeding with the
+algorithm. Indeed, by Theorem&nbsp;<a class="xref" href="ch3.html#thm-eym" data-ref="thm:eym">3.2</a> we know that \(U_n\Sigma_nV_n\T\) is the best rank-\(n\) approximation of the
+noisy Hankel matrix.</p>
 <div class="box example" id="ex-hk-noisy"><div class="box-title">Example 7.2: Ho&ndash;Kalman on a noisy impulse response</div><div class="box-body"><p>Consider the fourth-order SISO system</p>
 <div class="eq">\[
 A=\bmat{1.2&amp;-0.61&amp;0&amp;0\\1&amp;0&amp;0&amp;0\\0&amp;0&amp;0.9&amp;0\\0&amp;0&amp;0&amp;-0.5},\quad
@@ -238,9 +258,9 @@ noise (squares; the two series are slightly shifted horizontally because the fir
 values almost coincide) a floor appears from \(i=5\) on, but the gap still reveals \(n=4\).
 (b) The identified model reproduces the true impulse response.</figcaption></figure>
 <div class="widget" id="w-hokalman" data-widget="hokalman"></div>
-<p><strong class="runin">A first simple way to do model reduction.</strong>  Also notice that this methodology can
-be seen as a first simple way to do <em>model reduction</em>. Start from a system with some
-large \(n\): just apply the Ho&ndash;Kalman method for some \(\tilde n&lt;n\), and you will end up with
+<p><strong class="runin">A first simple way to do model reduction.</strong>  The Ho&ndash;Kalman method can
+be seen as a first simple way to do <em>model reduction</em>. To see this, start from a system with some
+large \(n\). We can then just apply the Ho&ndash;Kalman method for some \(\tilde n&lt;n\), and obtain
 an approximated \(\tilde n\)-th order system. For the system of Example&nbsp;<a class="xref" href="#ex-hk-noisy" data-ref="ex:hk-noisy">7.2</a> (exact data),
 the reduced models of order \(3\) and \(2\) keep the dominant poles (\(0.63\pm0.50j\), \(0.84\) and
 \(0.61\pm0.42j\) respectively) and have relative impulse-response errors of \(9.4\%\) and \(18.8\%\).
@@ -249,13 +269,16 @@ With the balanced choice <a class="xref" href="#eq-balanced" data-ref="eq:balanc
 <h2 id="sec-hk-general" class="sec"><span class="secnum">7.4</span> Ho&ndash;Kalman for general input sequences</h2>
 <p>Can the Ho&ndash;Kalman method be applied for general input sequences? For SISO systems with
 \(x(0)=0\) the output is the convolution</p>
+<div class="eq" id="eq-conv">\[y(k)=\sum_{\tau=0}^kw(k-\tau)u(\tau)=\sum_{j=0}^kw(j)u(k-j). \tag{7.4}\]</div>
+<p>The basic Ho&ndash;Kalman method requires the knowledge of \(w(k)\), whereas in many applications we
+want to use a general input \(u(k)\) to perform the estimation. Can we <em>deconvolve</em> the
+output and solve the more general problem
+\(\{u(k),y(k)\}_{k=0}^{N-1}\mapsto\{w(k)\}_{k=0}^{N-1}\mapsto\{n,A,B,C,D\}\)? Writing the first
+samples of <a class="xref" href="#eq-conv" data-ref="eq:conv">(7.4)</a>,</p>
 <div class="eq">\[
-  y(k)=\sum_{\tau=0}^kw(k-\tau)u(\tau),
-\]</div>
-<p>in which the basic Ho&ndash;Kalman method requires the \(w(k)\), whereas we want to use a general
-input \(u(\tau)\). Can we <em>deconvolve</em> this expression, i.e. \(\{u(k),y(k)\}_{k=0}^{N-1}\mapsto\{w(k)\}_{k=0}^{N-1}\mapsto\{A,B,C,D\}\)? Writing</p>
-<div class="eq">\[
-  y(0)=w(0)u(0),\quad y(1)=w(1)u(0)+w(0)u(1),\quad y(2)=w(2)u(0)+w(1)u(1)+w(0)u(2),\ \dots
+\begin{aligned}
+  y(0)&amp;=w(0)u(0), \\ y(1)&amp;=w(1)u(0)+w(0)u(1), \\ y(2)&amp;=w(2)u(0)+w(1)u(1)+w(0)u(2),\ \dots
+\end{aligned}
 \]</div>
 <p>we get a lower-triangular Toeplitz system</p>
 <div class="eq">\[
@@ -264,28 +287,65 @@ input \(u(\tau)\). Can we <em>deconvolve</em> this expression, i.e. \(\{u(k),y(k
   \underbrace{\bmat{w(0)\\ w(1)\\ \vdots\\ w(N-1)}}_{W_{0,N}\ (\text{unknown})}
   \quad\implies\quad W_{0,N}=\mathcal T_u^{-1}Y_{0,N},
 \]</div>
-<p>which is solvable whenever \(u(0)\neq0\) (then \(\det\mathcal T_u=u(0)^N\neq0\)). Now that you have
-\(\{w(0),\dots,w(N-1)\}\), which are needed to run the Ho&ndash;Kalman algorithm&hellip; just run it!
-(The notes denote \(\mathcal T_u\) by \(U_{0,N,N}\) and use \((\cdot)\pinvsym\); for a square
-nonsingular matrix the two coincide.)</p>
-<p>For MIMO systems, \(y(k)=\sum_\tau W(k-\tau)u(\tau)\) and the same least-squares approach
-applies to the unknowns \([W(0)\;W(1)\;\cdots\;W(M-1)]\in\R^{q\times Mp}\), the regressor at time
-\(k\) being \([u\T(k)\;u\T(k-1)\;\cdots\;u\T(k-M+1)]\T\).</p>
-<p><strong class="runin">Things that can be &ldquo;discussed&rdquo;.</strong></p>
-<ul><li><p>You start from a particular kind of input&ndash;output data (the impulse response), or
-      you have to estimate it first.</p></li><li><p>You are not accounting for errors (this can be somehow improved by SVD truncation,
-      but there is no noise model and no statistical guarantee).</p></li></ul>
-<p>The MOESP method of Chapter&nbsp;<a class="xref" href="ch8.html" data-ref="ch:moesp">8</a> is the modern revisitation and extension of the
-original approach of Ho and Kalman (and Kung) that addresses these points.</p>
+<p>which is exactly solvable whenever \(u(0)\neq0\) (then \(\det\mathcal T_u=u(0)^N\neq0\)). In
+principle this gives the impulse response samples \(\{w(0),\dots,w(N-1)\}\) needed by the
+Ho&ndash;Kalman algorithm; in practice, exact deconvolution is numerically unreliable.<sup class="fn"><a class="fnref" id="fnref-3" href="#fn-3">3</a></sup></p>
+<p><strong class="runin">Least-squares estimation of the Markov parameters.</strong>  A robust alternative, valid for
+asymptotically stable systems, exploits the fact that \(w(k)\to0\): only the first \(M\ll N\)
+Markov parameters are estimated, assuming \(w(k)\approx0\) for \(k\ge M\). Then
+\(y(k)\approx\sum_{j=0}^{M-1}w(j)u(k-j)\), i.e. a FIR model (Table&nbsp;<a class="xref" href="ch6.html#tab-polymodels" data-ref="tab:polymodels">6.1</a>), and
+the \(N\) equations in the \(M\) unknowns form the tall system</p>
+<div class="eq">\[
+  Y_{0,N}\approx\mathcal T_{u,N\times M}\,W_{0,M}
+  \qquad\implies\qquad
+  \hat W_{0,M}=\mathcal T_{u,N\times M}\pinvsym\,Y_{0,N},
+\]</div>
+<p>where \(\mathcal T_{u,N\times M}\) collects the first \(M\) columns of \(\mathcal T_u\): a
+least-squares problem (Chapter&nbsp;<a class="xref" href="ch4.html" data-ref="ch:ls">4</a>), well conditioned when the input is persistently exciting of
+order \(M\) (Definition&nbsp;<a class="xref" href="ch5.html#def-pe" data-ref="def:pe">5.1</a>), e.g. white noise. With \(N=1000\), \(M=60\) and output noise of
+standard deviation \(0.05\), the system of Example&nbsp;<a class="xref" href="#ex-hk-noisy" data-ref="ex:hk-noisy">7.2</a> gives
+\(\kappa(\mathcal T_{u,N\times M})\approx1.7\), a maximum error on the \(w(k)\) of \(0.004\) and,
+after Ho&ndash;Kalman with \(s=\ell=25\) and \(n=4\), the poles \(0.600\pm0.500j\), \(0.900\), \(-0.492\).</p>
+<p><strong class="runin">The MIMO case.</strong>  With \(p\) inputs and \(q\) outputs, <a class="xref" href="#eq-conv" data-ref="eq:conv">(7.4)</a> becomes
+\(y(k)=\sum_{j=0}^kW(j)u(k-j)\) with \(W(j)\in\R^{q\times p}\). Truncating at \(M\) terms,</p>
+<div class="eq">\[
+  y(k)\approx\Theta\,\varphi(k),\qquad
+  \Theta=\bmat{W(0)&amp;W(1)&amp;\cdots&amp;W(M-1)}\in\R^{q\times Mp},
+\]</div>
+<p>where the regressor</p>
+<div class="eq">\[
+  \varphi(k)=\bmat{u(k)\\ u(k-1)\\ \vdots\\ u(k-M+1)}\in\R^{Mp}
+\]</div>
+<p>is built with \(u(k)=0\) for \(k&lt;0\) (consistently with \(x(0)=0\)). Transposing and stacking the equations
+for \(k=0,\dots,N-1\),</p>
+<div class="eq">\[
+  \underbrace{\bmat{y\T(0)\\ \vdots\\ y\T(N-1)}}_{\in\R^{N\times q}}
+  \approx
+  \underbrace{\bmat{\varphi\T(0)\\ \vdots\\ \varphi\T(N-1)}}_{\Phi\in\R^{N\times Mp}}\Theta\T
+  \qquad\implies\qquad
+  \hat\Theta\T=\Phi\pinvsym\bmat{y\T(0)\\ \vdots\\ y\T(N-1)}:
+\]</div>
+<p>these are \(q\) least-squares problems, one for each output (each column of \(\Theta\T\), i.e. each row of \(\Theta\), is a multi-input FIR model), sharing the same regressor matrix \(\Phi\).
+The estimate is unique if \(\Phi\) has full column rank \(Mp\), which requires \(N\ge Mp\) and an
+input that excites all the \(p\) channels <em>simultaneously and independently</em>, e.g. independent white noises on the \(p\) inputs (persistency of excitation of order \(M\) of the
+vector input). Unlike the impulse experiments of Section&nbsp;<a class="xref" href="#sec-hk-mimo" data-ref="sec:hk-mimo">7.2</a>, which need one
+experiment per input channel, a <em>single</em> experiment is then sufficient. The blocks
+\(\hat W(0),\dots,\hat W(M-1)\) of \(\hat\Theta\) are finally used in Algorithm&nbsp;<a class="xref" href="#alg-hk-mimo" data-ref="alg:hk-mimo">7.2</a>, with
+\(s+\ell\le M\).</p>
+<p>Subspace methods such as MOESP (Chapter&nbsp;<a class="xref" href="ch8.html" data-ref="ch:moesp">8</a>) extend the ideas of Ho, Kalman and Kung to
+general input&ndash;output data and noisy measurements, overcoming the limitations of the
+methodology introduced in this chapter.</p>
 <h2 id="s-7-5" class="sec"><span class="secnum">7.5</span> Exercises</h2>
 <div class="exercise" id="exercise-7-1"><p><span class="thm-head"><span class="ex-name">Exercise 7.1</span>.</span> Compute by hand the Ho&ndash;Kalman realization from \(w(0)=1\), \(w(k)=(-0.8)^{k-1}\), \(k\ge1\), with
 \(s=\ell=2\). Verify that \(W(z)=1+\frac1{z+0.8}\).</p><div class="ex-links"><a class="ex-link" href="#w-hokalman:ex1">Load in the Ho–Kalman lab</a></div></div>
 <div class="exercise" id="exercise-7-2"><p><span class="thm-head"><span class="ex-name">Exercise 7.2</span>.</span> Consider \(w(k)=1\) for all \(k\ge1\) and \(w(0)=0\) (a discrete-time integrator). What is the
 rank of \(H_{s,\ell}\)? Is the realization stable? Is this compatible with the assumption
 \(w(k)\to0\) used in Section&nbsp;<a class="xref" href="#sec-hk-general" data-ref="sec:hk-general">7.4</a>?</p><div class="ex-links"><a class="ex-link" href="#w-hokalman:ex2">Load the integrator</a></div></div>
-<div class="exercise" id="exercise-7-3"><p><span class="thm-head"><span class="ex-name">Exercise 7.3</span>.</span> Show that with the balanced choice <a class="xref" href="#eq-balanced" data-ref="eq:balanced">(7.3)</a> and \(s=\ell\) one has
-\(L\T L=PP\T=\Sigma_n\). Interpret this in terms of finite-horizon observability and
-reachability Gramians.</p></div>
+<div class="exercise" id="exe-hk-gramians"><p><span class="thm-head"><span class="ex-name">Exercise 7.3</span>.</span> Show that with the balanced choice <a class="xref" href="#eq-balanced" data-ref="eq:balanced">(7.3)</a> one has \(L\T L=PP\T=\Sigma_n\) for
+any \(s\) and \(\ell\), and interpret \(L\T L\) and \(PP\T\) as the observability and reachability
+Gramians of the identified realization over \(s\) and \(\ell\) steps. Why is \(s=\ell\) the natural
+choice? Verify numerically, on the system of Example&nbsp;<a class="xref" href="#ex-hk-noisy" data-ref="ex:hk-noisy">7.2</a> with exact data and \(s=\ell\),
+that \(B=S\,C\T\) and \(A=SA\T S\) for a suitable \(S=\diag(\pm1)\).</p></div>
 <div class="exercise" id="exercise-7-4"><p><span class="thm-head"><span class="ex-name">Exercise 7.4</span>.</span> Starting from the \(2\times2\) MIMO system used in the test of <code>hokalman.m</code>
 (\(A=\bmat{0.8&amp;0.2&amp;0\\-0.2&amp;0.8&amp;0\\0&amp;0&amp;0.5}\), \(B=\bmat{1&amp;0\\0&amp;1\\1&amp;1}\),
 \(C=\bmat{1&amp;0&amp;1\\0&amp;1&amp;-1}\), \(D=\bmat{0&amp;0.5\\0&amp;0}\)), find the smallest \(s=\ell\) for which the
@@ -474,8 +534,12 @@ the rank is the McMillan degree (minimal order). The <em>partial realization pro
 equations \(A\mathcal W_rA\T-\mathcal W_r+BB\T=0\), \(A\T\mathcal W_oA-\mathcal W_o+C\T C=0\). The
 eigenvalues of \(\mathcal W_r\mathcal W_o\) are invariant under \(T\); their square roots are
 the <em>Hankel singular values</em> \(\sigma_i^H\), i.e. the singular values of \(H_{\infty,\infty}\).
-A realization is balanced if \(\mathcal W_r=\mathcal W_o=\diag(\sigma_i^H)\): Ho&ndash;Kalman with
-<a class="xref" href="#eq-balanced" data-ref="eq:balanced">(7.3)</a> and \(s=\ell\to\infty\) produces it. Truncating a balanced realization to
+A realization is balanced if \(\mathcal W_r=\mathcal W_o=\diag(\sigma_i^H)\). With the balanced
+choice <a class="xref" href="#eq-balanced" data-ref="eq:balanced">(7.3)</a>, the matrices
+\(L\T L=\sum_{k=0}^{s-1}(A^k)\T C\T CA^k\) and \(PP\T=\sum_{k=0}^{\ell-1}A^kBB\T(A^k)\T\) are the
+observability and reachability Gramians of the identified realization over \(s\) and \(\ell\)
+steps; both equal \(\Sigma_n\), so for \(s=\ell\) the realization is balanced over that horizon
+and, for a stable system and \(s=\ell\to\infty\), Ho&ndash;Kalman produces the balanced realization. Truncating a balanced realization to
 order \(\tilde n\) yields a stable model with the a-priori error bound
 \(\norm{W-\tilde W}_{\mathcal H_\infty}\le2\sum_{i&gt;\tilde n}\sigma_i^H\) (Enns, Glover).</p>
 <p><em>ERA.</em> The <em>Eigensystem Realization Algorithm</em> (Juang and Pappa, 1985), widely
@@ -483,6 +547,15 @@ used in structural dynamics and modal analysis, is Kung&rsquo;s algorithm with t
 matrix \(H^{(1)}_{s,\ell}=\Obs_sA\Rch_\ell\) used to compute
 \(A=\Sigma_n^{-1/2}U_n\T H^{(1)}_{s,\ell}V_n\Sigma_n^{-1/2}\), and with averaging over multiple
 experiments to reduce the effect of noise.</p></div></details>
+<section class="footnotes"><ol><li id="fn-1">The strict inequality \(s&gt;n\) is
+	needed for the computation of \(A\) below; choosing \(s=\ell\) gives a square and symmetric Hankel
+	matrix and, with the balanced choice made in the SVD below, a realization that is balanced over a
+	finite horizon, as discussed at the end of this section. <a class="fnback" href="#fnref-1">&#8617;</a></li><li id="fn-2">In MATLAB notation, <code>A(i, :)</code> extracts the entire \(i\)-th row of matrix \(A\) (with the colon <code>:</code> selecting all columns), while <code>A(:, j)</code> extracts the entire \(j\)-th column (selecting all rows). <a class="fnback" href="#fnref-2">&#8617;</a></li><li id="fn-3">The
+matrix \(\mathcal T_u\) is typically extremely ill conditioned: its inverse is the Toeplitz matrix
+of the coefficients of the series expansion of \(1/U(z)\), \(U(z)=\sum_ku(k)z^{-k}\), which grow
+exponentially when \(U(z)\) has zeros outside the unit circle (almost always the case for random
+inputs). For white-noise inputs, for instance, \(\kappa(\mathcal T_u)\approx25\) for \(N=10\)
+but \(\approx2\cdot10^6\) for \(N=40\): with noisy outputs, the deconvolved \(w(k)\) are useless. <a class="fnback" href="#fnref-3">&#8617;</a></li></ol></section>
 </article>
 <nav class="pagenav"><a class="pn prev" href="ch6.html"><span>&larr; Previous</span><b>Prediction-error methods for polynomial models</b></a><a class="pn next" href="ch8.html"><span>Next &rarr;</span><b>Subspace identification: the MOESP method</b></a></nav>
 <footer class="foot">Lecture notes by Vittorio De Iuliis · University of L'Aquila · a.y. 2024–2025 · interactive web edition generated from the LaTeX sources</footer>
