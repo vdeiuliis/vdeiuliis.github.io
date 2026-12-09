@@ -169,7 +169,7 @@ A=\bigl(L^{\up\mathsf T}L^{\up}\bigr)^{-1}L^{\up\mathsf T}L^{\dn}=(L^{\up})\pinv
 <ol><li><p>\(D=w(0)\).</p></li><li><p>Build the Hankel matrix \(H_{s,\ell}\) in <a class="xref" href="#eq-hankel" data-ref="eq:hankel">(7.1)</a>;</p></li><li><p>Compute the SVD \(H_{s,\ell}=U_n\Sigma_nV_n\T=U_n\Sigma_n^{1/2}\,\Sigma_n^{1/2}V_n\T\), where \(n = \rank(H_{s,\ell})\);</p></li><li><p>Define \(L=U_n\Sigma_n^{1/2}\) (\(=\Obs_s\) up to a change of coordinates) and
       \(P=\Sigma_n^{1/2}V_n\T\) (\(=\Rch_\ell\) up to the same change of coordinates).</p></li><li><p>Extract \(C=L(1,:)\), \(\;B=P(:,1)\), and solve \(\;A=(L^{\up})\pinvsym L^{\dn}\) with \(L^{\up}=L(1\!:\!s-1,:)\),
       \(L^{\dn}=L(2\!:\!s,:)\).</p></li></ol></div></div>
-<div class="box example" id="example-7-1"><div class="box-title">Example 7.1: a first-order system by hand</div><div class="box-body"><p>Let \(w(0)=0\) and \(w(k)=0.5^{k-1}\) for \(k\ge1\) (so \(D=0\)). With \(s=\ell=2\),
+<div class="box example" id="ex-hk-hand"><div class="box-title">Example 7.1: a first-order system by hand</div><div class="box-body"><p>Let \(w(0)=0\) and \(w(k)=0.5^{k-1}\) for \(k\ge1\) (so \(D=0\)). With \(s=\ell=2\),
 \(H_{2,2}=\bmat{1&amp;0.5\\0.5&amp;0.25}\) has rank one (\(n=1\)), \(\sigma_1=1.25\) and
 \(u_1=v_1=\tfrac1{\sqrt5}(2,1)\T\). Then \(L=u_1\sqrt{\sigma_1}=(1,0.5)\T\),
 \(P=\sqrt{\sigma_1}v_1\T=(1,0.5)\), so \(C=1\), \(B=1\), and \(L^{\up}A=L^{\dn}\) reads \(1\cdot A=0.5\):

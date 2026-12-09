@@ -52,40 +52,37 @@ window.MathJax = {
   <button class="iconbtn" id="fontplus" title="Larger text">A+</button>
   <button class="iconbtn" id="themebtn" title="Light / dark theme"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
 </header>
-<nav class="sidebar" id="sidebar"><div class="navhead"><a href="index.html">Contents</a></div><ol class="navlist"><li><a href="notation.html"><span class="navnum"></span>Notation</a></li><li><a href="ch1.html"><span class="navnum">1</span>Introduction</a></li><li><a href="ch2.html"><span class="navnum">2</span>Fundamentals of linear algebra</a></li><li><a href="ch3.html"><span class="navnum">3</span>The singular value decomposition</a></li><li><a href="ch4.html"><span class="navnum">4</span>Least squares</a></li><li><a href="ch5.html"><span class="navnum">5</span>Introduction to system identification</a></li><li><a href="ch6.html"><span class="navnum">6</span>Prediction-error methods for polynomial models</a></li><li><a href="ch7.html"><span class="navnum">7</span>Towards subspace identification: the Ho–Kalman realization</a></li><li class="cur"><a href="ch8.html"><span class="navnum">8</span>Subspace identification: the MOESP method</a><ol class="navsec"><li><a href="#s-8-1" data-sec="s-8-1"><span class="navnum">8.1</span>Motivation</a></li><li><a href="#s-8-2" data-sec="s-8-2"><span class="navnum">8.2</span>Problem setting and the data equation</a></li><li><a href="#sec-moesp-auto" data-sec="sec-moesp-auto"><span class="navnum">8.3</span>Special case 1: the autonomous system</a></li><li><a href="#sec-moesp-imp" data-sec="sec-moesp-imp"><span class="navnum">8.4</span>Special case 2: the impulse response</a></li><li><a href="#sec-moesp-det" data-sec="sec-moesp-det"><span class="navnum">8.5</span>The general deterministic case</a></li><li><a href="#sec-moesp-BD" data-sec="sec-moesp-BD"><span class="navnum">8.6</span>Estimating \(B\), \(D\) and \(x(0)\) by least squares</a></li><li><a href="#sec-moesp-lq" data-sec="sec-moesp-lq"><span class="navnum">8.7</span>An efficient implementation: the LQ factorization</a></li><li><a href="#sec-moesp-noise" data-sec="sec-moesp-noise"><span class="navnum">8.8</span>The case of white output noise</a></li><li><a href="#s-8-9" data-sec="s-8-9"><span class="navnum">8.9</span>Summary and limitations</a></li><li><a href="#s-8-10" data-sec="s-8-10"><span class="navnum">8.10</span>Exercises</a></li><li><a href="#s-8-11" data-sec="s-8-11"><span class="navnum">8.11</span>Implementation in MATLAB and Python</a></li></ol></li><li><a href="appA.html"><span class="navnum">A</span>Discrete-time LTI systems in state space</a></li><li><a href="appB.html"><span class="navnum">B</span>Polynomial input–output models</a></li><li><a href="references.html"><span class="navnum"></span>Bibliography</a></li></ol></nav>
+<nav class="sidebar" id="sidebar"><div class="navhead"><a href="index.html">Contents</a></div><ol class="navlist"><li><a href="notation.html"><span class="navnum"></span>Notation</a></li><li><a href="ch1.html"><span class="navnum">1</span>Introduction</a></li><li><a href="ch2.html"><span class="navnum">2</span>Fundamentals of linear algebra</a></li><li><a href="ch3.html"><span class="navnum">3</span>The singular value decomposition</a></li><li><a href="ch4.html"><span class="navnum">4</span>Least squares</a></li><li><a href="ch5.html"><span class="navnum">5</span>Introduction to system identification</a></li><li><a href="ch6.html"><span class="navnum">6</span>Prediction-error methods for polynomial models</a></li><li><a href="ch7.html"><span class="navnum">7</span>Towards subspace identification: the Ho–Kalman realization</a></li><li class="cur"><a href="ch8.html"><span class="navnum">8</span>Subspace identification: the MOESP method</a><ol class="navsec"><li><a href="#s-8-1" data-sec="s-8-1"><span class="navnum">8.1</span>Problem setting and the data equation</a></li><li><a href="#sec-moesp-auto" data-sec="sec-moesp-auto"><span class="navnum">8.2</span>Special case 1: the autonomous system</a></li><li><a href="#sec-moesp-imp" data-sec="sec-moesp-imp"><span class="navnum">8.3</span>Special case 2: the impulse response</a></li><li><a href="#sec-moesp-det" data-sec="sec-moesp-det"><span class="navnum">8.4</span>The general deterministic case</a></li><li><a href="#sec-moesp-BD" data-sec="sec-moesp-BD"><span class="navnum">8.5</span>Estimating \(B\), \(D\) and \(x(0)\) by least squares</a></li><li><a href="#sec-moesp-lq" data-sec="sec-moesp-lq"><span class="navnum">8.6</span>An efficient implementation: the LQ factorization</a></li><li><a href="#sec-moesp-noise" data-sec="sec-moesp-noise"><span class="navnum">8.7</span>The case of white output noise</a></li><li><a href="#s-8-8" data-sec="s-8-8"><span class="navnum">8.8</span>Summary and limitations</a></li><li><a href="#s-8-9" data-sec="s-8-9"><span class="navnum">8.9</span>Exercises</a></li><li><a href="#s-8-10" data-sec="s-8-10"><span class="navnum">8.10</span>Implementation in MATLAB and Python</a></li></ol></li><li><a href="appA.html"><span class="navnum">A</span>Discrete-time LTI systems in state space</a></li><li><a href="appB.html"><span class="navnum">B</span>Polynomial input–output models</a></li><li><a href="references.html"><span class="navnum"></span>Bibliography</a></li></ol></nav>
 <div class="scrim" id="scrim"></div>
 <main class="content" id="content">
 <article class="chapter">
 <h1 class="chap" id="top"><span class="chapnum">Chapter 8</span><span class="chaptitle">Subspace identification: the MOESP method</span></h1>
-<h2 id="s-8-1" class="sec"><span class="secnum">8.1</span> Motivation</h2>
 <p>Prediction-error methods (Chapter&nbsp;<a class="xref" href="ch6.html" data-ref="ch:pem">6</a>) are statistically optimal, but for all model
 structures except ARX they require nonlinear, possibly multimodal, optimization; they need
-the choice of several orders and delays; MIMO polynomial models are hard to parametrize; and
+the choice of several orders and delays. Moreover, MIMO polynomial models are hard to parametrize, and
 they are not built to estimate state-space models directly. The Ho&ndash;Kalman method
-(Chapter&nbsp;<a class="xref" href="ch7.html" data-ref="ch:hokalman">7</a>) estimates state-space models with SVDs only, but it needs the impulse
+(Chapter&nbsp;<a class="xref" href="ch7.html" data-ref="ch:hokalman">7</a>) estimates state-space models exploiting the SVD of a structured matrix, but it needs the impulse
 response (or an estimate of it) and does not account for noise. <em>Subspace
-identification</em> methods combine the best of both worlds: they work with general inputs,
-estimate MIMO state-space models directly, the order is chosen by inspecting singular
-values, and only numerically robust tools are used (QR/LQ, SVD, linear least squares).</p>
-<p>We study the <em>MOESP</em> family (Multivariable Output-Error State sPace, Verhaegen and
-Dewilde, 1992 [<a class="cite" href="references.html#bib-VerhaegenDewilde" data-cite="VerhaegenDewilde">12</a>]), following Chapter&nbsp;9 of Verhaegen and Verdult
-[<a class="cite" href="references.html#bib-VerhaegenVerdult" data-cite="VerhaegenVerdult">1</a>]. As for Ho&ndash;Kalman, the derivation is presented step by step:
+identification</em> methods combine the best of both approaches: they work with general inputs and
+estimate MIMO state-space models directly. The order of the estimated models is chosen by inspecting singular values, and only numerically robust tools are used (QR/LQ, SVD, linear least squares).</p>
+<p>Among the subspace methods for system identification, we study the <em>MOESP</em> family (Multivariable Output-Error State sPace, introduced by Verhaegen and
+Dewilde, 1992 [<a class="cite" href="references.html#bib-VerhaegenDewilde" data-cite="VerhaegenDewilde">12</a>]). As for Ho&ndash;Kalman, the derivation is presented step by step:
 first two special cases (input-free system and impulse response) that show the key idea,
 then the general deterministic case, and finally the case of white output noise.</p>
-<h2 id="s-8-2" class="sec"><span class="secnum">8.2</span> Problem setting and the data equation</h2>
+<h2 id="s-8-1" class="sec"><span class="secnum">8.1</span> Problem setting and the data equation</h2>
 <p>Consider the LTI system with output measurement noise</p>
 <div class="eq" id="eq-moesp-model">\[\left\{\begin{aligned}
   x(k+1)&amp;=Ax(k)+Bu(k),\\ y(k)&amp;=Cx(k)+Du(k)+v(k),
 \end{aligned}\right.\qquad x(k)\in\R^n,\ u(k)\in\R^p,\ y(k)\in\R^q, \tag{8.1}\]</div>
 <p>where \(v(k)\) is a zero-mean white noise, \(\E\bigl(v(k)v\T(j)\bigr)=\sigma^2I_q\,\delta_{kj}\),
 independent of \(u\); \((A,C)\) observable and \((A,B)\) reachable (Appendix&nbsp;<a class="xref" href="appA.html" data-ref="app:systems">A</a>). The
-problem is:</p>
+problem we address is described as follows: given input-output data collected on a system, estimate a state-space model for it, along with an initial state condition. In formulas:</p>
 <div class="eq">\[
   \{u(k),y(k)\}_{k=0}^{N-1}\longmapsto\{\hat A,\hat B,\hat C,\hat D,\hat x(0)\}
   \quad\text{(up to a change of coordinates)}.
 \]</div>
-<p>Until Section&nbsp;<a class="xref" href="#sec-moesp-noise" data-ref="sec:moesp-noise">8.8</a> we assume \(v\equiv0\) (deterministic case).</p>
-<p><strong class="runin">Stacking the equations.</strong>  From <a class="xref" href="ch5.html#eq-output-response" data-ref="eq:output-response">(5.3)</a>, with \(v\equiv0\),</p>
+<p>Until Section&nbsp;<a class="xref" href="#sec-moesp-noise" data-ref="sec:moesp-noise">8.7</a> we assume \(v\equiv0\) (deterministic case).</p>
+<p><strong class="runin">Deriving the data equation.</strong>  From <a class="xref" href="ch5.html#eq-output-response" data-ref="eq:output-response">(5.3)</a>, with \(v\equiv0\),</p>
 <div class="eq">\[
 \begin{aligned}
   y(k)&amp;=Cx(k)+Du(k),\\
@@ -101,88 +98,129 @@ problem is:</p>
   +\underbrace{\bmat{D&amp;0&amp;\cdots&amp;0\\ CB&amp;D&amp;\cdots&amp;0\\ \vdots&amp;\ddots&amp;\ddots&amp;\vdots\\ CA^{s-2}B&amp;\cdots&amp;CB&amp;D}}_{\Toe_s\in\R^{sq\times sp}}
    \underbrace{\bmat{u(k)\\ u(k+1)\\ \vdots\\ u(k+s-1)}}_{\in\R^{sp}}, \tag{8.2}\]</div>
 <p>where \(\Obs_s\) is the extended observability matrix and \(\Toe_s\) is a lower-triangular block
-Toeplitz matrix containing the Markov parameters \(D,CB,CAB,\dots\). Writing
+Toeplitz matrix containing the Markov parameters of the impulse response, that is \(D,CB,CAB,\dots\). Writing
 <a class="xref" href="#eq-stacked" data-ref="eq:stacked">(8.2)</a> for \(k=0,1,\dots,\ell-1\) and placing the results side by side we obtain
-the <strong>data equation</strong></p>
+the extended matrix equation</p>
+<div class="eq">\[
+\begin{aligned}
+  \underbrace{\bmat{y(0)&amp;y(1)&amp;\cdots&amp;y(\ell-1)\\ y(1)&amp;y(2)&amp;\cdots&amp;y(\ell)\\ \vdots&amp;\vdots&amp;&amp;\vdots\\ y(s-1)&amp;y(s)&amp;\cdots&amp;y(s+\ell-2)}}_{Y_{0,s,\ell}\in\R^{sq\times\ell}}
+  &amp;=\underbrace{\bmat{C\\ CA\\ \vdots\\ CA^{s-1}}}_{\Obs_s}
+    \underbrace{\bmat{x(0)&amp;x(1)&amp;\cdots&amp;x(\ell-1)}}_{X_{0,\ell}\in\R^{n\times\ell}}\\
+  &amp;\quad+\underbrace{\bmat{D&amp;0&amp;\cdots&amp;0\\ CB&amp;D&amp;\cdots&amp;0\\ \vdots&amp;\ddots&amp;\ddots&amp;\vdots\\ CA^{s-2}B&amp;\cdots&amp;CB&amp;D}}_{\Toe_s}
+    \underbrace{\bmat{u(0)&amp;u(1)&amp;\cdots&amp;u(\ell-1)\\ u(1)&amp;u(2)&amp;\cdots&amp;u(\ell)\\ \vdots&amp;\vdots&amp;&amp;\vdots\\ u(s-1)&amp;u(s)&amp;\cdots&amp;u(s+\ell-2)}}_{U_{0,s,\ell}\in\R^{sp\times\ell}},
+\end{aligned}
+\]</div>
+<p>that is, in compact form, the <strong>data equation</strong></p>
 <div class="eq" id="eq-data-eq">\[\boxed{Y_{0,s,\ell}=\Obs_s\,X_{0,\ell}+\Toe_s\,U_{0,s,\ell}} \tag{8.3}\]</div>
 <div class="widget" id="w-dataeq" data-widget="dataeq"></div>
-<p>with the block Hankel matrices of Definition&nbsp;<a class="xref" href="ch5.html#def-pe" data-ref="def:pe">5.1</a> and the state sequence</p>
-<div class="eq">\[
-  Y_{0,s,\ell}=\bmat{y(0)&amp;y(1)&amp;\cdots&amp;y(\ell-1)\\ y(1)&amp;y(2)&amp;\cdots&amp;y(\ell)\\ \vdots&amp;\vdots&amp;&amp;\vdots\\ y(s-1)&amp;y(s)&amp;\cdots&amp;y(s+\ell-2)}\in\R^{sq\times\ell},
-\]</div>
-<div class="eq">\[
-  X_{0,\ell}=\bmat{x(0)&amp;x(1)&amp;\cdots&amp;x(\ell-1)}\in\R^{n\times\ell},
-\]</div>
-<p>and \(U_{0,s,\ell}\in\R^{sp\times\ell}\) defined analogously. The user-defined parameters are
+<p>where \(Y_{0,s,\ell}\) and \(U_{0,s,\ell}\) are the block Hankel matrices of the output and input
+data (Definition&nbsp;<a class="xref" href="ch5.html#def-pe" data-ref="def:pe">5.1</a>) and \(X_{0,\ell}\) is the state sequence. The user-defined parameters are
 chosen so that</p>
 <div class="eq">\[
   s&gt;n,\qquad \ell\gg s,\qquad s+\ell-1\le N
 \]</div>
-<p>(all the samples used exist; usually \(\ell=N-s+1\)). Each column of the data equation is a
+<p>so that all the used samples exist, usually with \(\ell=N-s+1\). Each column of the data equation is a
 window of \(s\) consecutive samples; \(\ell\) windows, shifted by one sample, are collected.
 In the data equation, \(Y\) and \(U\) are known, while \(\Obs_s\), \(X_{0,\ell}\) and \(\Toe_s\) are
 unknown. The idea of subspace methods is to recover the <em>column space</em> of \(\Obs_s\),
-from which \(A\) and \(C\) follow exactly as in Ho&ndash;Kalman.</p>
-<h2 id="sec-moesp-auto" class="sec"><span class="secnum">8.3</span> Special case 1: the autonomous system</h2>
+from which \(A\) and \(C\) follow exactly as in Ho&ndash;Kalman. Then \(x(0)\), \(B\), and \(D\) are estimated by least squares (Section&nbsp;<a class="xref" href="#sec-moesp-BD" data-ref="sec:moesp-BD">8.5</a>).</p>
+<h2 id="sec-moesp-auto" class="sec"><span class="secnum">8.2</span> Special case 1: the autonomous system</h2>
 <p>Let \(u(k)\equiv0\), so that the system is \(x(k+1)=Ax(k)\), \(y(k)=Cx(k)\), with
-\(x(k)=A^kx(0)\). The data equation becomes</p>
+\(x(k)=A^kx(0)\). The data equation with \(U_{0,s,\ell}=0\)  becomes</p>
 <div class="eq">\[
   Y_{0,s,\ell}=\Obs_sX_{0,\ell},\qquad X_{0,\ell}=\bmat{x(0)&amp;Ax(0)&amp;\cdots&amp;A^{\ell-1}x(0)} .
 \]</div>
-<p>\(X_{0,\ell}\) is the extended reachability matrix of the pair \((A,x(0))\), i.e. of a system
-whose &ldquo;input matrix&rdquo; is \(x(0)\): \(\rank(X_{0,\ell})=n\) if and only if the pair \((A,x(0))\) is
+<p>In the SISO case \(y(k)=CA^kx(0)\), so that</p>
+<div class="eq">\[
+  Y_{0,s,\ell}=\bmat{y(0)&amp;y(1)&amp;\cdots&amp;y(\ell-1)\\ y(1)&amp;y(2)&amp;\cdots&amp;y(\ell)\\ \vdots&amp;\vdots&amp;&amp;\vdots\\ y(s-1)&amp;y(s)&amp;\cdots&amp;y(s+\ell-2)}
+  =\bmat{Cx(0)&amp;CAx(0)&amp;\cdots&amp;CA^{\ell-1}x(0)\\ CAx(0)&amp;CA^2x(0)&amp;\cdots&amp;CA^{\ell}x(0)\\ \vdots&amp;\vdots&amp;&amp;\vdots\\ CA^{s-1}x(0)&amp;CA^{s}x(0)&amp;\cdots&amp;CA^{s+\ell-2}x(0)}
+\]</div>
+<p>is exactly a Hankel matrix as in Chapter&nbsp;<a class="xref" href="ch7.html" data-ref="ch:hokalman">7</a>, built with the samples \(CA^kx(0)\) instead of
+the Markov parameters \(CA^{k-1}B\): the free response is the &ldquo;impulse response&rdquo; of the triple
+\((A,x(0),C)\), in which \(x(0)\) plays the role of \(B\). In the MIMO case \(Y_{0,s,\ell}\) is a block
+Hankel matrix with blocks \(y(k)\in\R^{q\times1}\).</p>
+<p>Accordingly, \(X_{0,\ell}\) is the extended reachability matrix of the pair \((A,x(0))\), i.e. of a system
+whose &ldquo;input matrix&rdquo; is \(x(0)\). It follows that \(\rank(X_{0,\ell})=n\) if and only if the pair \((A,x(0))\) is
 reachable (\(\ell\ge n\)), which means that the initial state excites all the natural modes of the
 system. Under this assumption, and with \((A,C)\) observable and \(s\ge n\), Corollary&nbsp;<a class="xref" href="ch2.html#cor-sylv" data-ref="cor:sylv">2.13</a>
 gives</p>
 <div class="eq">\[
   \rank(Y_{0,s,\ell})=n,\qquad \Im(Y_{0,s,\ell})=\Im(\Obs_s).
 \]</div>
-<p>Hence, computing the SVD \(Y_{0,s,\ell}=U_n\Sigma_nV_n\T\), the factors
-\(L=U_n\Sigma_n^{1/2}\) and \(P=\Sigma_n^{1/2}V_n\T\) play the role of \(\Obs_s\) and \(X_{0,\ell}\) in
-some state basis, and</p>
+<p>Hence, computing the SVD \(Y_{0,s,\ell}=\Obs_sX_{0,\ell}=U_n\Sigma_nV_n\T\), the factors</p>
 <div class="eq">\[
-\begin{aligned}
-  &amp;\text{SISO } (q=1): &amp;&amp; C=L(1,:), &amp;&amp; A=L(1\!:\!s-1,:)\pinvsym\,L(2\!:\!s,:), &amp;&amp; x(0)=P(:,1),\\
-  &amp;\text{MIMO}: &amp;&amp; C=L(1\!:\!q,:), &amp;&amp; A=L(1\!:\!(s-1)q,:)\pinvsym\,L(q+1\!:\!sq,:), &amp;&amp; x(0)=P(:,1).
-\end{aligned}
+  L=U_n\Sigma_n^{1/2}=\Obs_sT,\qquad
+  P=\Sigma_n^{1/2}V_n\T=T^{-1}X_{0,\ell}=\bmat{T^{-1}x(0)&amp;(T^{-1}AT)\,T^{-1}x(0)&amp;\cdots}
 \]</div>
-<h2 id="sec-moesp-imp" class="sec"><span class="secnum">8.4</span> Special case 2: the impulse response</h2>
-<p>Consider now the SISO case with \(x(0)=0\) and \(u(k)=\delta(k)\). Then
-\(U_{0,s,\ell}\) has a single non-zero entry, \(u(0)=1\) in its top-left corner. Dropping the
-first column, i.e. starting the windows at \(k=1\), we get \(U_{1,s,\ell-1}=0\) and</p>
+<p>play the role of \(\Obs_s\) and \(X_{0,\ell}\) in some state basis, and the matrices are extracted
+exactly as in Ho&ndash;Kalman (Algorithms&nbsp;<a class="xref" href="ch7.html#alg-hk-siso" data-ref="alg:hk-siso">7.1</a> and <a class="xref" href="ch7.html#alg-hk-mimo" data-ref="alg:hk-mimo">7.2</a>), with \(x(0)\) in place of \(B\):</p>
+<ul><li><p>\(C\) is the first row of \(L\) (SISO), or its first block row of \(q\) rows (MIMO):
+      \(C=L(1\!:\!q,:)\);</p></li><li><p>\(A\) follows from the shift invariance of \(L\),
+      \(A=L(1\!:\!(s-1)q,:)\pinvsym\,L(q+1\!:\!sq,:)\) (with \(q=1\) in the SISO case), which requires
+      \(\Obs_{s-1}\) to have full column rank \(n\), i.e. \(s&gt;n\) (in the MIMO case it suffices that
+      \(s-1\) be at least the observability index, as in Chapter&nbsp;<a class="xref" href="ch7.html" data-ref="ch:hokalman">7</a>);</p></li><li><p>\(x(0)=P(:,1)\): the first column of \(P\), an \(n\)-vector in both the SISO and the MIMO case,
+      is the initial state expressed in the same basis as the estimated \(A\) and \(C\). The
+      other columns are the states \(x(1),\dots,x(\ell-1)\) in the same basis, consistently with
+      the estimated \(A\): \(P(:,k+1)=A^kP(:,1)\).</p></li></ul>
+<p>For instance, the first-order system \(x(k+1)=0.5\,x(k)\), \(y(k)=x(k)\), \(x(0)=1\) has
+\(y(k)=0.5^k\); with \(s=\ell=2\), \(Y_{0,2,2}=\bmat{1&amp;0.5\\0.5&amp;0.25}\) is the Hankel matrix of
+Example&nbsp;<a class="xref" href="ch7.html#ex-hk-hand" data-ref="ex:hk-hand">7.1</a>, and the same computations give \(L=(1,0.5)\T\), \(P=(1,0.5)\), hence \(C=1\),
+\(A=0.5\) and \(x(0)=1\).</p>
+<div class="thm thm-remark" id="remark-8-1"><p><span class="thm-head"><span class="thm-name">Remark 8.1</span> <span class="thm-title">(What a single initial condition can excite)</span>.</span> The rank condition on \(X_{0,\ell}\) concerns the pair \((A,x(0))\), i.e. a system with a single
+&ldquo;input&rdquo; \(x(0)\). If \(x(0)\) has no component along some natural mode (\(l_i\T x(0)=0\)), or if
+\(A\) has an eigenvalue with geometric multiplicity larger than one (e.g. two identical,
+independent modes), the pair \((A,x(0))\) is not reachable (Section&nbsp;<a class="xref" href="appA.html#sec-app-struct" data-ref="sec:app-struct">A.5</a>):
+\(\rank(Y_{0,s,\ell})&lt;n\), and the method returns a model of lower order, which reproduces the
+observed free response but not the whole system. This holds in the SISO and in the MIMO case
+alike: more outputs help observability, not excitation. It is a first instance of a general
+fact: only the dynamics excited by the data can be identified (persistency of excitation,
+Definition&nbsp;<a class="xref" href="ch5.html#def-pe" data-ref="def:pe">5.1</a>, in the general case below).</p></div>
+<h2 id="sec-moesp-imp" class="sec"><span class="secnum">8.3</span> Special case 2: the impulse response</h2>
+<p>Consider now the SISO case with \(x(0)=0\) and \(u(k)=\delta(k)\). Then \(U_{0,s,\ell}\) has a single
+non-zero entry, \(u(0)=1\) in its top-left corner, so that the input term \(\Toe_sU_{0,s,\ell}\)
+only affects the first column of the data equation. Dropping it, i.e., starting the data equation at \(k=1\), we get
+\(U_{1,s,\ell-1}=0\) and</p>
 <div class="eq">\[
-  Y_{1,s,\ell-1}=\Obs_sX_{1,\ell-1},
-\]</div>
-<div class="eq">\[
+  Y_{1,s,\ell-1}=\Obs_sX_{1,\ell-1},\qquad
   X_{1,\ell-1}=\bmat{x(1)&amp;x(2)&amp;\cdots&amp;x(\ell-1)}=\bmat{B&amp;AB&amp;\cdots&amp;A^{\ell-2}B}=\Rch_{\ell-1},
 \]</div>
 <p>because \(x(1)=B\) and \(x(k)=A^{k-1}B\) afterwards. Thus</p>
 <div class="eq">\[
   Y_{1,s,\ell-1}=\bmat{w(1)&amp;w(2)&amp;\cdots&amp;w(\ell-1)\\ w(2)&amp;w(3)&amp;\cdots&amp;w(\ell)\\ \vdots&amp;&amp;&amp;\vdots\\ w(s)&amp;w(s+1)&amp;\cdots&amp;w(s+\ell-2)}=\Obs_s\Rch_{\ell-1}=H_{s,\ell-1},
 \]</div>
-<p>the Hankel matrix of the Markov parameters: we have recovered exactly the Ho&ndash;Kalman setting
-of Section&nbsp;<a class="xref" href="ch7.html#sec-hk-siso" data-ref="sec:hk-siso">7.1</a>. (In the MIMO case the same happens with \(p\) separate impulse
-experiments, one per input channel, whose output matrices are placed side by side.)</p>
-<h2 id="sec-moesp-det" class="sec"><span class="secnum">8.5</span> The general deterministic case</h2>
+<p>that is the Hankel matrix of the Markov parameters: we have recovered exactly the Ho&ndash;Kalman setting
+of Section&nbsp;<a class="xref" href="ch7.html#sec-hk-siso" data-ref="sec:hk-siso">7.1</a>.</p>
+<p>This is also a special case of Section&nbsp;<a class="xref" href="#sec-moesp-auto" data-ref="sec:moesp-auto">8.2</a>: the impulse &ldquo;loads&rdquo; the state,
+\(x(1)=B\), after which the input is zero and the system evolves freely. The impulse response
+for \(k\ge1\) is therefore the free response from the initial state \(x(1)=B\), which is why
+\(x(0)\) played the role of \(B\) in Section&nbsp;<a class="xref" href="#sec-moesp-auto" data-ref="sec:moesp-auto">8.2</a>. With \(s&gt;n\) and \(\ell-1\ge n\), the
+extraction of Section&nbsp;<a class="xref" href="#sec-moesp-auto" data-ref="sec:moesp-auto">8.2</a> applies to the factorization \(Y_{1,s,\ell-1}=LP\): \(C\) and
+\(A\) are obtained from \(L\), \(B=P(:,1)\) (the &ldquo;initial state&rdquo; \(x(1)\) in the estimated basis),
+and \(D=y(0)=w(0)\). In the MIMO case the same happens with \(p\) separate impulse
+experiments, one per input channel, whose output matrices are placed side by side, we omit further details here.</p>
+<h2 id="sec-moesp-det" class="sec"><span class="secnum">8.4</span> The general deterministic case</h2>
 <p>For a general input the term \(\Toe_sU_{0,s,\ell}\) in <a class="xref" href="#eq-data-eq" data-ref="eq:data-eq">(8.3)</a> &ldquo;pollutes&rdquo; the
-column space of \(Y_{0,s,\ell}\). Since \(\Toe_s\) is unknown, we remove it by multiplying the
+column space of \(Y_{0,s,\ell}\). In the two special cases the input term was either absent
+(Section&nbsp;<a class="xref" href="#sec-moesp-auto" data-ref="sec:moesp-auto">8.2</a>) or confined to a single column that could be dropped
+(Section&nbsp;<a class="xref" href="#sec-moesp-imp" data-ref="sec:moesp-imp">8.3</a>). It is then natural to ask how to remove the input term
+\(\Toe_sU_{0,s,\ell}\) from the data equation for general inputs. Since \(\Toe_s\) is unknown, we remove it by multiplying the
 data equation on the right by a matrix that annihilates \(U_{0,s,\ell}\): the orthogonal
 projector onto the kernel of \(U_{0,s,\ell}\),</p>
 <div class="eq" id="eq-proj">\[\Pip=\Pi_{\Ker(U_{0,s,\ell})}=I_\ell-U_{0,s,\ell}\T\bigl(U_{0,s,\ell}U_{0,s,\ell}\T\bigr)^{-1}U_{0,s,\ell}\in\R^{\ell\times\ell}, \tag{8.4}\]</div>
 <p>which exists if \(U_{0,s,\ell}\) has full row rank \(sp\) (Section&nbsp;<a class="xref" href="ch4.html#sec-leastnorm" data-ref="sec:leastnorm">4.8</a>). \(\Pip\) projects
 onto \(\Ker(U_{0,s,\ell})\), the orthogonal complement of the row space \(\Im(U_{0,s,\ell}\T)\).
-Since \(U_{0,s,\ell}\Pip=U-UU\T(UU\T)^{-1}U=0\),</p>
+Since \(U_{0,s,\ell}\Pip=U-UU\T(UU\T)^{-1}U=0\), we get:</p>
 <div class="eq" id="eq-YPi">\[Y_{0,s,\ell}\Pip=\Obs_sX_{0,\ell}\Pip+\Toe_s\underbrace{U_{0,s,\ell}\Pip}_{0}=\Obs_sX_{0,\ell}\Pip . \tag{8.5}\]</div>
 <p>The input has disappeared, and \(Y_{0,s,\ell}\Pip\) has the same structure as the autonomous
-case: \(\Obs_s\) times something. We only have to check that the &ldquo;something&rdquo;
-\(X_{0,\ell}\Pip\) still has full row rank \(n\), i.e. that the projection did not destroy
+case: \(\Obs_s\) multiplied by &ldquo;something&rdquo;, that is matrix \(X_{0,\ell}\Pip\). We only have to check that the &ldquo;something&rdquo;
+\(X_{0,\ell}\Pip\) still has full row rank \(n\), i.e. that the projection does not lead to a loss of 
 information about the state (Figure&nbsp;<a class="xref" href="#fig-moesp-proj" data-ref="fig:moesp-proj">8.1</a>).</p>
 <figure class="fig" id="fig-moesp-proj"><div class="fig-img"><img src="figures/fig-moesp-proj.svg" alt="Figure 8.1" loading="lazy" style="width:374px"></div><figcaption><span class="fig-name">Figure 8.1:</span> Geometric view of <a class="xref" href="#eq-YPi" data-ref="eq:YPi">(8.5)</a> in \(\R^\ell\): each row of \(Y_{0,s,\ell}\) is split into
 a component in the row space of the input Hankel matrix and a component in its orthogonal
 complement \(\Ker(U_{0,s,\ell})\). The projection \(Y\Pip\) keeps only the latter, which carries
-no contribution of \(\Toe_sU\) and, under Lemma&nbsp;<a class="xref" href="#lem-moesp-rank" data-ref="lem:moesp-rank">8.1</a>, still spans the state
+no contribution of \(\Toe_sU\) and, under Lemma&nbsp;<a class="xref" href="#lem-moesp-rank" data-ref="lem:moesp-rank">8.2</a>, still spans the state
 information.</figcaption></figure>
-<div class="thm thm-lemma" id="lem-moesp-rank"><p><span class="thm-head"><span class="thm-name">Lemma 8.1</span> <span class="thm-title">(Rank condition, Verhaegen and Verdult, Lemma 9.2)</span>.</span> Let \((A,C)\) be observable, \(s\ge n\), and</p>
+<div class="thm thm-lemma" id="lem-moesp-rank"><p><span class="thm-head"><span class="thm-name">Lemma 8.2</span>.</span> Let \((A,C)\) be observable, \(s\ge n\), and</p>
 <div class="eq" id="eq-rank-cond">\[\rank\bmat{X_{0,\ell}\\ U_{0,s,\ell}}=n+sp . \tag{8.6}\]</div>
 <p>Then</p>
 <div class="eq">\[
@@ -197,26 +235,27 @@ component in \(\Ker(U_{0,s,\ell})\) and would therefore belong to the row space 
 <a class="xref" href="#eq-rank-cond" data-ref="eq:rank-cond">(8.6)</a>. Hence \(X_{0,\ell}\Pip\in\R^{n\times\ell}\) has full row rank \(n\), \(\Obs_s\)
 has full column rank \(n\) (observability and \(s\ge n\)), and Corollary&nbsp;<a class="xref" href="ch2.html#cor-sylv" data-ref="cor:sylv">2.13</a> applied to
 <a class="xref" href="#eq-YPi" data-ref="eq:YPi">(8.5)</a> gives the claim.</p><span class="qed">&#8718;</span></div></details>
-<div class="thm thm-remark" id="remark-8-2"><p><span class="thm-head"><span class="thm-name">Remark 8.2</span> <span class="thm-title">(When does the rank condition hold?)</span>.</span> <a class="xref" href="#eq-rank-cond" data-ref="eq:rank-cond">(8.6)</a> requires that the state sequence and the inputs be &ldquo;independent
+<div class="thm thm-remark" id="remark-8-3"><p><span class="thm-head"><span class="thm-name">Remark 8.3</span>.</span> Condition
+<a class="xref" href="#eq-rank-cond" data-ref="eq:rank-cond">(8.6)</a> requires that the state sequence and the inputs be &ldquo;independent
 enough&rdquo;. By Willems&rsquo; lemma (Theorem&nbsp;<a class="xref" href="ch5.html#thm-willems" data-ref="thm:willems">5.2</a>) it holds when \((A,B)\) is reachable and
-the input is persistently exciting of order \(s+n\) (Verhaegen and Verdult, Lemma 9.3, under
+the input is persistently exciting of order \(s+n\) (Verhaegen and Verdult [<a class="cite" href="references.html#bib-VerhaegenVerdult" data-cite="VerhaegenVerdult">1</a>, Lemma&nbsp;9.3], under
 suitable conditions); in practice white-noise or PRBS inputs of sufficient length satisfy
-it. It fails, e.g., for \(u\equiv0\) (then \(U\) has no rows of full rank; this is the
-autonomous case, handled directly in Section&nbsp;<a class="xref" href="#sec-moesp-auto" data-ref="sec:moesp-auto">8.3</a>) or for inputs that are too
-&ldquo;poor&rdquo;, such as a single sinusoid with \(s&gt;1\).</p></div>
+it. It fails, e.g., for \(u\equiv0\) (then \(U_{0,s,\ell}=0\); this is the
+autonomous case, handled directly in Section&nbsp;<a class="xref" href="#sec-moesp-auto" data-ref="sec:moesp-auto">8.2</a>) or for inputs that are too
+&ldquo;poor&rdquo;, such as a single sinusoid with \(s&gt;2\) (its Hankel matrix has rank \(2\)).</p></div>
 <p><strong class="runin">Estimating \(A\) and \(C\).</strong>  Compute the SVD of the projected output,</p>
 <div class="eq">\[
   Y_{0,s,\ell}\Pip=U_n\Sigma_nV_n\T\qquad(\text{inspect the singular values to choose }n).
 \]</div>
-<p>By Lemma&nbsp;<a class="xref" href="#lem-moesp-rank" data-ref="lem:moesp-rank">8.1</a>, \(\Im(U_n)=\Im(\Obs_s)\), so there is a nonsingular \(T\) such that</p>
+<p>By Lemma&nbsp;<a class="xref" href="#lem-moesp-rank" data-ref="lem:moesp-rank">8.2</a>, \(\Im(U_n)=\Im(\Obs_s)\), so there is a nonsingular \(T\) such that</p>
 <div class="eq">\[
   L:=U_n=\Obs_sT=\bmat{CT\\ CT\,(T^{-1}AT)\\ \vdots\\ CT\,(T^{-1}AT)^{s-1}},
 \]</div>
 <p>i.e. \(L\) is the extended observability matrix of the equivalent system with
-\(\hat A=T^{-1}AT\), \(\hat C=CT\). (Unlike Ho&ndash;Kalman, the factor \(\Sigma_n^{1/2}\) is not needed:
-only the column space of \(\Obs_s\) is used, and any basis of it defines a valid state basis.)
+\(\hat A=T^{-1}AT\), \(\hat C=CT\). Notice how, unlike Ho&ndash;Kalman, the factor \(\Sigma_n^{1/2}\) is not needed here:
+only the column space of \(\Obs_s\) is used, and any basis of it defines a valid state basis.
 We now proceed as in Chapter&nbsp;<a class="xref" href="ch7.html" data-ref="ch:hokalman">7</a>, first in the SISO case and then in the MIMO case.</p>
-<div class="box keybox"><p><strong>SISO case</strong> (\(p=q=1\), \(L\in\R^{s\times n}\)): each block row of \(\Obs_s\) is a single row, so</p>
+<div class="box keybox"><p><strong>SISO case</strong> (\(q=1\), \(L\in\R^{s\times n}\)): each block row of \(\Obs_s\) is a single row, so</p>
 <div class="eq">\[
   \hat C=L(1,:),\qquad L(1\!:\!s-1,:)\,\hat A=L(2\!:\!s,:)\ \implies\ \hat A=L(1\!:\!s-1,:)\pinvsym\,L(2\!:\!s,:).
 \]</div>
@@ -228,7 +267,7 @@ We now proceed as in Chapter&nbsp;<a class="xref" href="ch7.html" data-ref="ch:h
 \]</div>
 <p>\(L^{\up}\) (\(L\) without its last block row) has full column rank because \(s-1\ge n\).
 The SISO formulas are the case \(q=1\) of the MIMO ones.</p></div>
-<h2 id="sec-moesp-BD" class="sec"><span class="secnum">8.6</span> Estimating \(B\), \(D\) and \(x(0)\) by least squares</h2>
+<h2 id="sec-moesp-BD" class="sec"><span class="secnum">8.5</span> Estimating \(B\), \(D\) and \(x(0)\) by least squares</h2>
 <p>Once \(\hat A\) and \(\hat C\) are available (in the basis defined by \(T\), which we drop from
 the notation), the output <a class="xref" href="ch5.html#eq-output-response" data-ref="eq:output-response">(5.3)</a></p>
 <div class="eq">\[
@@ -237,7 +276,11 @@ the notation), the output <a class="xref" href="ch5.html#eq-output-response" dat
 <p>is <em>linear</em> in the remaining unknowns \(x(0)\), \(B\) and \(D\). We only have to rewrite it in
 the regression form \(y(k)=\varphi\T(k)\theta\) of Chapter&nbsp;<a class="xref" href="ch4.html" data-ref="ch:ls">4</a>.</p>
 <p><strong class="runin">SISO case.</strong>  With \(p=q=1\), \(u(\tau)\) is a scalar, so it can be moved to the left
-of the row vector \(CA^{k-\tau-1}\): \(CA^{k-\tau-1}Bu(\tau)=u(\tau)\,CA^{k-\tau-1}B\). Hence</p>
+of the row vector \(CA^{k-\tau-1}\):</p>
+<div class="eq">\[
+  CA^{k-\tau-1}B\,u(\tau)=u(\tau)\,CA^{k-\tau-1}B .
+\]</div>
+<p>Hence</p>
 <div class="eq" id="eq-BD-siso">\[y(k)=\Bigl[\,\underbrace{CA^k}_{1\times n}\ \Big|\ \underbrace{\sum_{\tau=0}^{k-1}u(\tau)\,CA^{k-\tau-1}}_{1\times n}\ \Big|\ \underbrace{u(k)}_{1\times1}\,\Bigr]
   \bmat{x(0)\\ B\\ D}=\varphi\T(k)\,\theta,\qquad \theta\in\R^{2n+1}, \tag{8.7}\]</div>
 <p>(the sum is empty, i.e. zero, for \(k=0\)). Stacking the equations for \(k=0,\dots,N-1\),</p>
@@ -248,7 +291,7 @@ of the row vector \(CA^{k-\tau-1}\): \(CA^{k-\tau-1}Bu(\tau)=u(\tau)\,CA^{k-\tau
 <p><strong class="runin">MIMO case.</strong>  Now \(u(\tau)\in\R^p\) is a vector and \(B\in\R^{n\times p}\), \(D\in\R^{q\times p}\)
 are matrices: the unknown \(B\) is &ldquo;sandwiched&rdquo; between \(CA^{k-\tau-1}\) and \(u(\tau)\), and
 cannot simply be collected on the right. The tool to do it is the Kronecker product.</p>
-<div class="thm thm-definition" id="definition-8-3"><p><span class="thm-head"><span class="thm-name">Definition 8.3</span> <span class="thm-title">(Kronecker product and vectorization)</span>.</span> For \(M\in\R^{a\times b}\) and \(N\in\R^{c\times d}\), the <em>Kronecker product</em> is the
+<div class="thm thm-definition" id="definition-8-4"><p><span class="thm-head"><span class="thm-name">Definition 8.4</span> <span class="thm-title">(Kronecker product and vectorization)</span>.</span> For \(M\in\R^{a\times b}\) and \(N\in\R^{c\times d}\), the <em>Kronecker product</em> is the
 \(ac\times bd\) matrix</p>
 <div class="eq">\[
   M\otimes N=\bmat{m_{11}N&amp;\cdots&amp;m_{1b}N\\ \vdots&amp;&amp;\vdots\\ m_{a1}N&amp;\cdots&amp;m_{ab}N}.
@@ -256,8 +299,12 @@ cannot simply be collected on the right. The tool to do it is the Kronecker prod
 <p>For \(P\in\R^{b\times c}\), \(\vect(P)\in\R^{bc}\) stacks the columns of \(P\) one below the other.</p></div>
 <p>The two properties we need are</p>
 <div class="eq" id="eq-kron">\[\vect(NPM)=(M\T\otimes N)\,\vect(P),\qquad (M_1M_2)\otimes(N_1N_2)=(M_1\otimes N_1)(M_2\otimes N_2) \tag{8.8}\]</div>
-<p>(for conformable dimensions). For example, with \(P=\bmat{p_1&amp;p_2}\) and \(M=\bmat{m_1\\ m_2}\),
-\(NPM=m_1Np_1+m_2Np_2=\bmat{m_1N&amp;m_2N}\bmat{p_1\\ p_2}=(M\T\otimes N)\vect(P)\).</p>
+<p>(for conformable dimensions). For example, with \(P=\bmat{p_1&amp;p_2}\) (two columns) and
+\(M=\bmat{m_1\\ m_2}\) (two scalars),</p>
+<div class="eq">\[
+  NPM=N\bmat{p_1&amp;p_2}\bmat{m_1\\ m_2}=m_1Np_1+m_2Np_2
+  =\bmat{m_1N&amp;m_2N}\bmat{p_1\\ p_2}=(M\T\otimes N)\vect(P).
+\]</div>
 <p>Apply the first property to each term of the output, noting that a vector is equal to its
 own vectorization:</p>
 <div class="eq">\[
@@ -269,33 +316,59 @@ own vectorization:</p>
 \]</div>
 <p>Therefore</p>
 <div class="eq" id="eq-BD-mimo">\[y(k)=\Bigl[\,\underbrace{CA^k}_{q\times n}\ \Big|\ \underbrace{\sum_{\tau=0}^{k-1}u\T(\tau)\otimes CA^{k-\tau-1}}_{q\times np}\ \Big|\ \underbrace{u\T(k)\otimes I_q}_{q\times pq}\,\Bigr]
-  \bmat{x(0)\\ \vect(B)\\ \vect(D)}=\varphi\T(k)\,\theta,\qquad \theta\in\R^{n+np+pq}, \tag{8.9}\]</div>
-<p>where now \(\varphi\T(k)\in\R^{q\times(n+np+pq)}\) is a block row. Stacking for \(k=0,\dots,N-1\)
-gives \(Y=\Phi\theta\) with \(Y=[y\T(0)\;\cdots\;y\T(N-1)]\T\in\R^{Nq}\) and \(\Phi\in\R^{Nq\times(n+np+pq)}\),
-so that \(\hat\theta=\Phi\pinvsym Y\); \(\hat B\) and \(\hat D\) are obtained by inverting the
-vectorization (MATLAB: <code>reshape</code>). For \(p=q=1\), \(u\T(\tau)\otimes CA^{k-\tau-1}=u(\tau)CA^{k-\tau-1}\)
-and \(u\T(k)\otimes I_1=u(k)\): <a class="xref" href="#eq-BD-mimo" data-ref="eq:BD-mimo">(8.9)</a> reduces to <a class="xref" href="#eq-BD-siso" data-ref="eq:BD-siso">(8.7)</a>.</p>
-<p><strong class="runin">Efficient computation of the regressor.</strong>  Define
-\(G(k)=\sum_{\tau=0}^{k-1}u\T(\tau)\otimes A^{k-\tau-1}\in\R^{n\times np}\). By the second property
-in <a class="xref" href="#eq-kron" data-ref="eq:kron">(8.8)</a>, \(C\,(u\T\otimes A^j)=(1\cdot u\T)\otimes(CA^j)\) and \(A\,(u\T\otimes A^j)=u\T\otimes A^{j+1}\),
-so the middle block of \(\varphi\T(k)\) is \(C\,G(k)\) and</p>
+  \bmat{x(0)\\ \vect(B)\\ \vect(D)}=\varphi\T(k)\,\theta, \tag{8.9}\]</div>
+<p>where \(\theta\in\R^{n+np+pq}\) and now \(\varphi\T(k)\in\R^{q\times(n+np+pq)}\) is a block row (\(q\) rows). Stacking the
+equations for \(k=0,\dots,N-1\),</p>
 <div class="eq">\[
-  G(0)=0,\qquad G(k+1)=A\,G(k)+u\T(k)\otimes I_n ,
+  \underbrace{\bmat{y(0)\\ y(1)\\ \vdots\\ y(N-1)}}_{Y\in\R^{Nq}}
+  =\underbrace{\bmat{\varphi\T(0)\\ \varphi\T(1)\\ \vdots\\ \varphi\T(N-1)}}_{\Phi\in\R^{Nq\times(n+np+pq)}}\theta
+  \qquad\implies\qquad
+  \hat\theta=\Phi\pinvsym Y=\bmat{\hat x(0)\\ \vect(\hat B)\\ \vect(\hat D)},
 \]</div>
-<p>a recursion that costs \(O(n^2p)\) operations per sample.</p>
-<div class="thm thm-remark" id="remark-8-4"><p><span class="thm-head"><span class="thm-name">Remark 8.4</span>.</span> (i) \(\Phi\) has full column rank when \((A,C)\) is observable and the input is sufficiently
+<p>and \(\hat B\in\R^{n\times p}\), \(\hat D\in\R^{q\times p}\) are obtained by inverting the
+vectorization, i.e. by refilling them column by column (MATLAB: <code>reshape</code>). As a check,
+for \(p=q=1\)</p>
+<div class="eq">\[
+  u\T(\tau)\otimes CA^{k-\tau-1}=u(\tau)\,CA^{k-\tau-1},\qquad u\T(k)\otimes I_1=u(k),
+\]</div>
+<p>and <a class="xref" href="#eq-BD-mimo" data-ref="eq:BD-mimo">(8.9)</a> reduces to <a class="xref" href="#eq-BD-siso" data-ref="eq:BD-siso">(8.7)</a>.</p>
+<div class="thm thm-remark" id="remark-8-5"><p><span class="thm-head"><span class="thm-name">Remark 8.5</span>.</span> (i) \(\Phi\) has full column rank when \((A,C)\) is observable and the input is sufficiently
 exciting. (ii) If \(A\) is asymptotically stable, \(CA^kx(0)\to0\) and the initial state only
 affects the first samples: for long records \(x(0)\) can be set to zero and the first block
 column of \(\Phi\) dropped. (iii) The model obtained is in the (arbitrary) state basis defined
 by \(L\); \(\hat B,\hat D\) are consistent with it because they are estimated <em>after</em>
 \(\hat A,\hat C\).</p></div>
+<p>We can now summarize the MOESP algorithm. It has been derived for the deterministic case,
+but we will show in Section&nbsp;<a class="xref" href="#sec-moesp-noise" data-ref="sec:moesp-noise">8.7</a> that it applies without changes also to systems
+with white noise on the output, as in <a class="xref" href="#eq-moesp-model" data-ref="eq:moesp-model">(8.1)</a>. Its computational cost can
+also be reduced: the projection of step&nbsp;2 and the SVD of step&nbsp;3 are computed much more
+efficiently through an LQ factorization (the transpose of a QR factorization) of the data
+matrices (see Section&nbsp;<a class="xref" href="#sec-moesp-lq" data-ref="sec:moesp-lq">8.6</a>), and the least-squares problem of step&nbsp;5 is solved, as usual,
+with a QR-based solver rather than through the normal equations.</p>
 <div class="box algobox" id="alg-moesp"><div class="box-title">Algorithm 8.1: MOESP, deterministic (and white output noise) case, MIMO</div><div class="box-body"><p><strong>Input:</strong> \(\{u(k),y(k)\}_{k=0}^{N-1}\), \(u(k)\in\R^p\), \(y(k)\in\R^q\); \(s&gt;n\) (an upper bound
 on the order), \(\ell=N-s+1\).</p>
-<ol><li><p>Build \(U_{0,s,\ell}\in\R^{sp\times\ell}\) and \(Y_{0,s,\ell}\in\R^{sq\times\ell}\).</p></li><li><p>Compute \(Y_{0,s,\ell}\Pip=Y-YU\T(UU\T)^{-1}U\) (or, better, the LQ factor \(L_{22}\) of
-      Section&nbsp;<a class="xref" href="#sec-moesp-lq" data-ref="sec:moesp-lq">8.7</a>).</p></li><li><p>SVD: \(Y_{0,s,\ell}\Pip=U\Sigma V\T\); choose \(n\) from the singular values; \(L=U(:,1\!:\!n)\).</p></li><li><p>\(\hat C=L(1\!:\!q,:)\), \(\;\hat A=L(1\!:\!(s-1)q,:)\pinvsym\,L(q+1\!:\!sq,:)\) &emsp;
-      (SISO: \(\hat C=L(1,:)\), \(\hat A=L(1\!:\!s-1,:)\pinvsym L(2\!:\!s,:)\)).</p></li><li><p>Build \(\Phi\) from <a class="xref" href="#eq-BD-mimo" data-ref="eq:BD-mimo">(8.9)</a> (SISO: <a class="xref" href="#eq-BD-siso" data-ref="eq:BD-siso">(8.7)</a>) with \(\hat A,\hat C\),
-      solve \(\hat\theta=\Phi\pinvsym Y\), and unpack \(\hat x(0)\), \(\hat B=\vect^{-1}(\cdot)\),
-      \(\hat D=\vect^{-1}(\cdot)\).</p></li></ol></div></div>
+<ol><li><p>Build the block-Hankel matrices \(U_{0,s,\ell}\in\R^{sp\times\ell}\) and \(Y_{0,s,\ell}\in\R^{sq\times\ell}\).</p></li><li><p>Compute the projected output</p>
+<div class="eq">\[
+        Y_{0,s,\ell}\Pip=Y_{0,s,\ell}-Y_{0,s,\ell}U_{0,s,\ell}\T\bigl(U_{0,s,\ell}U_{0,s,\ell}\T\bigr)^{-1}U_{0,s,\ell}
+      \]</div>
+<p>(or, better, the LQ factor \(L_{22}\) of Section&nbsp;<a class="xref" href="#sec-moesp-lq" data-ref="sec:moesp-lq">8.6</a>).</p></li><li><p>Take its SVD: \(Y_{0,s,\ell}\Pip=U_n\Sigma_nV_n\T\) (choose \(n\) from the singular values) and set \(L=U_n\).</p></li><li><p>Extract \(\hat C\) and \(\hat A\) from \(L\) (shift invariance, as in Ho&ndash;Kalman):</p>
+<div class="eq">\[
+        \hat C=L(1\!:\!q,:),\qquad
+        \hat A=(L^{\up})\pinvsym L^{\dn},\quad
+        L^{\up}=L(1\!:\!(s-1)q,:),\ \ L^{\dn}=L(q+1\!:\!sq,:).
+      \]</div>
+<p>In the SISO case (\(q=1\)), \(\hat C\) is the first row of \(L\), and \(L^{\up}\), \(L^{\dn}\) are
+      \(L\) without its last and without its first row, respectively.</p></li><li><p>Estimate \(\hat x(0)\), \(\hat B\), \(\hat D\) by least squares (Section&nbsp;<a class="xref" href="#sec-moesp-BD" data-ref="sec:moesp-BD">8.5</a>): for
+      \(k=0,\dots,N-1\) build the block rows of <a class="xref" href="#eq-BD-mimo" data-ref="eq:BD-mimo">(8.9)</a> (SISO: <a class="xref" href="#eq-BD-siso" data-ref="eq:BD-siso">(8.7)</a>)</p>
+<div class="eq">\[
+        \varphi\T(k)=\Bigl[\,\hat C\hat A^k\ \Big|\ \sum_{\tau=0}^{k-1}u\T(\tau)\otimes\hat C\hat A^{k-\tau-1}\ \Big|\ u\T(k)\otimes I_q\,\Bigr],
+      \]</div>
+<p>stack them into \(\Phi\), and solve</p>
+<div class="eq">\[
+        \bmat{\hat x(0)\\ \vect(\hat B)\\ \vect(\hat D)}=\Phi\pinvsym\bmat{y(0)\\ \vdots\\ y(N-1)};
+      \]</div>
+<p>finally, reshape \(\vect(\hat B)\) into \(\hat B\in\R^{n\times p}\) and \(\vect(\hat D)\) into
+      \(\hat D\in\R^{q\times p}\) (column by column).</p></li></ol></div></div>
 <div class="box example" id="ex-moesp-det"><div class="box-title">Example 8.1: deterministic MOESP</div><div class="box-body"><p>For the fourth-order SISO system of Example&nbsp;<a class="xref" href="ch7.html#ex-hk-noisy" data-ref="ex:hk-noisy">7.2</a>, excited by \(N=1000\) samples of white
 noise (\(x(0)=0\), no noise, \(s=10\)), the singular values of \(Y\Pip/\sqrt N\) are
 \(4.636,\ 1.929,\ 0.891,\ 0.355\) followed by values of the order of \(10^{-15}\): the order is
@@ -307,7 +380,7 @@ the estimated eigenvalues are exactly \(0.8\pm0.2j\), \(0.5\), the estimate of \
 invariant) is \(\bmat{0&amp;0.5\\0&amp;0}\) up to \(10^{-14}\), and the output simulated with the estimated
 \(\hat x(0)\) matches the data with a relative error of \(4\cdot10^{-15}\) (script
 <code>test_hk_moesp.m</code>).</p></div></div>
-<h2 id="sec-moesp-lq" class="sec"><span class="secnum">8.7</span> An efficient implementation: the LQ factorization</h2>
+<h2 id="sec-moesp-lq" class="sec"><span class="secnum">8.6</span> An efficient implementation: the LQ factorization</h2>
 <p>The projector \(\Pip\) is an \(\ell\times\ell\) matrix, and \(\ell\approx N\) can be large: it should
 never be formed explicitly. An elegant and numerically robust alternative is the <em>LQ
 factorization</em> (the transpose of a QR factorization, Section&nbsp;<a class="xref" href="ch2.html#sec-qr" data-ref="sec:qr">2.6</a>) of the stacked data
@@ -334,7 +407,7 @@ factor also in GNU Octave, where the one-output call returns a matrix containing
 Householder vectors below the diagonal.) The same LQ factorization is the computational
 core of all subspace methods (PI/PO-MOESP, N4SID), where more block rows (past inputs and
 outputs used as instrumental variables) are stacked in <a class="xref" href="#eq-lq" data-ref="eq:lq">(8.10)</a>.</p>
-<h2 id="sec-moesp-noise" class="sec"><span class="secnum">8.8</span> The case of white output noise</h2>
+<h2 id="sec-moesp-noise" class="sec"><span class="secnum">8.7</span> The case of white output noise</h2>
 <p>Consider now <a class="xref" href="#eq-moesp-model" data-ref="eq:moesp-model">(8.1)</a> with \(v\neq0\). The data equation becomes</p>
 <div class="eq">\[
   Y_{0,s,\ell}=\Obs_sX_{0,\ell}+\Toe_sU_{0,s,\ell}+V_{0,s,\ell},
@@ -349,7 +422,7 @@ exactly revealed. However, it is revealed <em>asymptotically</em>, for \(\ell\to
       state sequence (the noise does not enter the state equation);</p></li><li><p>the signals are ergodic, so that sample averages converge to expectations:
       \(\frac1\ell V_{0,s,\ell}V_{0,s,\ell}\T\to\sigma^2I_{sq}\),
       \(\frac1\ell V_{0,s,\ell}U_{0,s,\ell}\T\to0\), \(\frac1\ell V_{0,s,\ell}X_{0,\ell}\T\to0\);</p></li><li><p>the rank condition <a class="xref" href="#eq-rank-cond" data-ref="eq:rank-cond">(8.6)</a> holds, uniformly: \(\lim\frac1\ell X\Pip X\T\succ0\).</p></li></ul>
-<div class="thm thm-theorem" id="thm-moesp-noise"><p><span class="thm-head"><span class="thm-name">Theorem 8.5</span> <span class="thm-title">(Verhaegen and Verdult, Theorem 9.2)</span>.</span> Under the above assumptions,</p>
+<div class="thm thm-theorem" id="thm-moesp-noise"><p><span class="thm-head"><span class="thm-name">Theorem 8.6</span> <span class="thm-title">(Verhaegen and Verdult, Theorem 9.2)</span>.</span> Under the above assumptions,</p>
 <div class="eq">\[
   \lim_{\ell\to\infty}\frac1\ell\,Y_{0,s,\ell}\Pip\,Y_{0,s,\ell}\T
   =\bmat{U_n&amp;\bar U_n}\bmat{\Sigma_n^2+\sigma^2I_n&amp;0\\0&amp;\sigma^2I_{sq-n}}\bmat{U_n\T\\ \bar U_n\T},
@@ -380,12 +453,12 @@ gives the result.</p><span class="qed">&#8718;</span></div></details>
       \(\sqrt{\sigma_i^2+\sigma^2}\) for \(i\le n\) and to \(\sigma\) for \(i&gt;n\). The order is
       detectable as the number of singular values above the <em>noise floor</em> \(\sigma\); this
       is easy when the smallest &ldquo;signal&rdquo; singular value \(\sigma_n\) is large compared with
-      \(\sigma\) (good signal-to-noise ratio).</p></li><li><p>The LQ implementation of Section&nbsp;<a class="xref" href="#sec-moesp-lq" data-ref="sec:moesp-lq">8.7</a> applies unchanged.</p></li></ul>
+      \(\sigma\) (good signal-to-noise ratio).</p></li><li><p>The LQ implementation of Section&nbsp;<a class="xref" href="#sec-moesp-lq" data-ref="sec:moesp-lq">8.6</a> applies unchanged.</p></li></ul>
 <div class="box example" id="ex-moesp-noisy"><div class="box-title">Example 8.2: MOESP with noisy outputs</div><div class="box-body"><p>The system of Example&nbsp;<a class="xref" href="ch7.html#ex-hk-noisy" data-ref="ex:hk-noisy">7.2</a> is excited by white Gaussian noise of unit variance, \(N=1000\),
 and the output is corrupted by white noise with \(\sigma=0.3\) (the noise-free output has standard deviation \(3.3\), a signal-to-noise ratio of about
 \(21\)&thinsp;dB); \(s=10\). Figure&nbsp;<a class="xref" href="#fig-moesp" data-ref="fig:moesp">8.2</a>a shows the singular values of \(Y\Pip/\sqrt N\): the four
 dominant ones (\(4.63,1.95,0.94,0.46\)) are slightly increased with respect to the noise-free
-case, as predicted by Theorem&nbsp;<a class="xref" href="#thm-moesp-noise" data-ref="thm:moesp-noise">8.5</a> (e.g. \(\sqrt{0.355^2+0.3^2}=0.46\)), and the others
+case, as predicted by Theorem&nbsp;<a class="xref" href="#thm-moesp-noise" data-ref="thm:moesp-noise">8.6</a> (e.g. \(\sqrt{0.355^2+0.3^2}=0.46\)), and the others
 form a floor at \(0.28\)&ndash;\(0.29\approx\sigma\). Choosing \(n=4\), in 50 Monte Carlo runs the
 estimated eigenvalues cluster around the true ones (Figure&nbsp;<a class="xref" href="#fig-moesp" data-ref="fig:moesp">8.2</a>b); the pole in \(-0.5\),
 which contributes least to the output, has the largest spread. On a fresh validation
@@ -397,9 +470,9 @@ measurements, whose noise obviously cannot be predicted (Figure&nbsp;<a class="x
 being \(\approx10^{-15}\) (far below the displayed range); with noise (squares, shifted
 horizontally for readability) the values \(i\ge5\) form a floor at the level \(\sigma\), above
 which the four &ldquo;system&rdquo; singular values stand out, slightly increased as predicted by
-Theorem&nbsp;<a class="xref" href="#thm-moesp-noise" data-ref="thm:moesp-noise">8.5</a>. (b) Estimated eigenvalues in 50 Monte Carlo runs (dots) and true eigenvalues (circles): the estimates of \(0.6\pm0.5j\) and \(0.9\) are tightly clustered, those of \(-0.5\) are more spread. (c) Validation on fresh data.</figcaption></figure>
+Theorem&nbsp;<a class="xref" href="#thm-moesp-noise" data-ref="thm:moesp-noise">8.6</a>. (b) Estimated eigenvalues in 50 Monte Carlo runs (dots) and true eigenvalues (circles): the estimates of \(0.6\pm0.5j\) and \(0.9\) are tightly clustered, those of \(-0.5\) are more spread. (c) Validation on fresh data.</figcaption></figure>
 <div class="widget" id="w-moesp" data-widget="moesp"></div>
-<h2 id="s-8-9" class="sec"><span class="secnum">8.9</span> Summary and limitations</h2>
+<h2 id="s-8-8" class="sec"><span class="secnum">8.8</span> Summary and limitations</h2>
 <div class="center"><div class="tablewrap"><table class="tbl"><thead><tr><th class="ap"></th><th class="ap">Ho&ndash;Kalman / Kung</th><th class="ap">MOESP (ordinary)</th></tr></thead><tbody><tr><td class="ap">data</td><td class="ap">impulse response (Markov parameters)</td><td class="ap">general PE input and output</td></tr><tr><td class="ap">key matrix</td><td class="ap">\(H_{s,\ell}=\Obs_s\Rch_\ell\)</td><td class="ap">\(Y\Pip=\Obs_sX\Pip\) (via LQ)</td></tr><tr><td class="ap">\(A\), \(C\)</td><td class="ap">shift invariance of \(L=U_n\Sigma_n^{1/2}\)</td><td class="ap">shift invariance of \(L=U_n\)</td></tr><tr><td class="ap">\(B\), \(D\)</td><td class="ap">first block column of \(P\), \(W(0)\)</td><td class="ap">linear LS (Kronecker/vec)</td></tr><tr><td class="ap">noise</td><td class="ap">SVD truncation (heuristic)</td><td class="ap">white output noise: consistent</td></tr><tr><td class="ap">MIMO</td><td class="ap">yes</td><td class="ap">yes</td></tr></tbody></table></div></div>
 <p>What we have <em>not</em> seen: if the output noise is colored, or if there is process noise
 (\(x(k+1)=Ax+Bu+w\)), then \(\frac1\ell V\Pip V\T\) does not converge to a multiple of the identity
@@ -407,7 +480,7 @@ and ordinary MOESP gives <em>biased</em> estimates of \(\Im(\Obs_s)\). The remed
 <em>instrumental variables</em> built from past inputs (PI-MOESP) or past inputs and outputs
 (PO-MOESP), which are uncorrelated with the future noise; see Chapter&nbsp;9 of Verhaegen and
 Verdult [<a class="cite" href="references.html#bib-VerhaegenVerdult" data-cite="VerhaegenVerdult">1</a>] and the book by Katayama [<a class="cite" href="references.html#bib-Katayama" data-cite="Katayama">13</a>].</p>
-<h2 id="s-8-10" class="sec"><span class="secnum">8.10</span> Exercises</h2>
+<h2 id="s-8-9" class="sec"><span class="secnum">8.9</span> Exercises</h2>
 <div class="exercise" id="exercise-8-1"><p><span class="thm-head"><span class="ex-name">Exercise 8.1</span>.</span> Write the data equation <a class="xref" href="#eq-data-eq" data-ref="eq:data-eq">(8.3)</a> explicitly for \(s=3\) and a SISO system, and verify
 by direct computation that \(\Toe_3U_{0,3,\ell}\) has the claimed structure.</p></div>
 <div class="exercise" id="exercise-8-2"><p><span class="thm-head"><span class="ex-name">Exercise 8.2</span>.</span> Show that \(\Pip\) in <a class="xref" href="#eq-proj" data-ref="eq:proj">(8.4)</a> is symmetric, idempotent and satisfies
@@ -424,10 +497,27 @@ the order still detectable?</p><div class="ex-links"><a class="ex-link" href="#w
 <div class="exercise" id="exercise-8-6"><p><span class="thm-head"><span class="ex-name">Exercise 8.6</span>.</span> Replace the white output noise with colored noise \(v(k)=\frac{1}{1-0.9q^{-1}}e(k)\) and check
 empirically that the estimated eigenvalues are biased. Compare with the MATLAB function
 <code>n4sid</code>.</p></div>
-<h2 id="s-8-11" class="sec"><span class="secnum">8.11</span> Implementation in MATLAB and Python</h2>
+<h2 id="s-8-10" class="sec"><span class="secnum">8.10</span> Implementation in MATLAB and Python</h2>
 <p>The function <code>moesp</code> implements Algorithm&nbsp;<a class="xref" href="#alg-moesp" data-ref="alg:moesp">8.1</a> with both the explicit projection
-(<code>'proj'</code>, as in the notes) and the LQ implementation (<code>'lq'</code>, default); the
-regressor for \(B\), \(D\), \(x(0)\) is built with the recursion for \(G(k)\).</p>
+(<code>'proj'</code>, as in the notes) and the LQ implementation (<code>'lq'</code>, default).</p>
+<p><strong class="runin">Efficient computation of the regressor.</strong>  The regressor \(\Phi\) of
+Section&nbsp;<a class="xref" href="#sec-moesp-BD" data-ref="sec:moesp-BD">8.5</a> is not built by recomputing the sum in <a class="xref" href="#eq-BD-mimo" data-ref="eq:BD-mimo">(8.9)</a> at each \(k\).
+Defining</p>
+<div class="eq">\[
+  G(k)=\sum_{\tau=0}^{k-1}u\T(\tau)\otimes A^{k-\tau-1}\in\R^{n\times np},
+\]</div>
+<p>the middle block of \(\varphi\T(k)\) is \(C\,G(k)\), since by the second property in <a class="xref" href="#eq-kron" data-ref="eq:kron">(8.8)</a>
+\(C\,(u\T\otimes A^j)=u\T\otimes CA^j\). Moreover \(A\,(u\T\otimes A^j)=u\T\otimes A^{j+1}\), which
+gives the recursion</p>
+<div class="eq">\[
+  G(0)=0,\qquad G(k+1)=A\,G(k)+u\T(k)\otimes I_n ,
+\]</div>
+<p>so that \(\Phi\) is built with a cost linear in \(N\) (\(O(n^2p)\) operations per sample). The
+recursion is a state equation: the column of \(G(k)\) associated with the entry \(b_{ij}\) of \(B\)
+is the state at time \(k\) of the estimated model driven by the input \(u_j\) through the vector
+\(e_i\), i.e. with \(B\) replaced by the elementary matrix \(e_ie_j\T\). The regressors for
+\(\vect(B)\) are therefore obtained by <em>simulating</em> the already identified pair \((A,C)\),
+which also explains why the output is linear in \(B\).</p>
 <div class="code" data-lang="matlab"><div class="code-head"><span class="code-lang">MATLAB</span><span class="code-title">moesp.m</span><span class="code-btns"><button class="code-btn copy" title="Copy">Copy</button><a class="code-btn" href="code/matlab/moesp.m" download>Download</a></span></div><pre><code class="hl"><span class="k">function</span><span class="w"> </span><span class="nf">[A, B, C, D, x0, sv] = moesp</span><span class="p">(</span>u, y, s, n, method<span class="p">)</span><span class="w"></span>
 <span class="c">%MOESP  Basic (ordinary) MOESP subspace identification for the deterministic</span><span class="w"></span>
 <span class="c">%       and the white-output-noise case.</span><span class="w"></span>
