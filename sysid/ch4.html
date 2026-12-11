@@ -86,11 +86,11 @@ Solutions exist provided that \(y\in\Im(A)\), and they are never unique since
 \]</div>
 <p>so that \(\Im(A)=\spn\{e_1,e_2\}\subset\R^3\) and \(\Ker(A)=\spn\{e_3,e_4\}\), with
 \(\dim\Ker(A)=n-\rank(A)=2\).</p>
-<ul><li><p>If \(y=(1,1,0)\T\), then \(y\in\Im(A)\). A particular solution is \(x_p=(1,1,0,0)\T\), and</p>
+<ul><li><p>If \(y=[1 \ \ 1 \ \ 0]\T\), then \(y\in\Im(A)\). A particular solution is \(x_p=[1 \ \ 1 \ \ 0 \ \ 0]\T\), and</p>
 <div class="eq">\[
-        \mathcal S=\{x_p+x_0:\ x_0\in\Ker(A)\}=\bigl\{(1,1,\alpha,\beta)\T:\ \alpha,\beta\in\R\bigr\}:
+        \mathcal S=\{x_p+x_0:\ x_0\in\Ker(A)\}=\bigl\{[1 \ \ 1 \ \ \alpha \ \ \beta]\T:\ \alpha,\beta\in\R\bigr\}:
       \]</div>
-<p>there are \(\infty^{n-\rank(A)}=\infty^2\) solutions.</p></li><li><p>If \(y=(1,1,1)\T\), then \(y\notin\Im(A)\) (the third equation reads \(0=1\)) and there is
+<p>there are \(\infty^{n-\rank(A)}=\infty^2\) solutions.</p></li><li><p>If \(y=[1 \ \ 1 \ \ 1]\T\), then \(y\notin\Im(A)\) (the third equation reads \(0=1\)) and there is
       no solution.</p></li></ul>
 <p>Whether solutions exist depends on \(y\) because \(A\) is not full row rank; with independent
 rows this cannot happen (Example&nbsp;<a class="xref" href="#ex-underdet-fullrow" data-ref="ex:underdet-fullrow">4.3</a>).</p></div></div>
@@ -109,7 +109,7 @@ This is the case we are facing in data fitting.</p>
 <p>and, if the measurements are exact and the underlying model is linear, \(y\in\Im(A)\)
 <em>exactly</em> (Figure&nbsp;<a class="xref" href="#fig-linefit-cases" data-ref="fig:linefit-cases">4.1</a>(a)). As soon as we account for errors in the
 measurements \(y_i\), it is clear that \(y\notin\Im(A)\) anymore (Figure&nbsp;<a class="xref" href="#fig-linefit-cases" data-ref="fig:linefit-cases">4.1</a>(b)):
-no straight line passes through all the points. Still, what is the best approximation \(\hat x=(\hat m,\hat q)\T\) we can compute?
+no straight line passes through all the points. Still, what is the best approximation \(\hat x=[\hat m \ \ \hat q]\T\) we can compute?
 Defining the <em>residual</em></p>
 <div class="eq">\[
   \varepsilon=y-Ax,\qquad
@@ -223,7 +223,7 @@ squares,</p>
 <p>Writing out the normal equations one finds the equivalent formulations</p>
 <div class="eq">\[\hat m=\frac{\sum_i(t_i-\bar t)(y_i-\bar y)}{\sum_i(t_i-\bar t)^2}, \quad  \text{and } \hat q=\bar y-\hat m\bar t, \tag{4.4}\]</div>
 <p>where \(\bar t,\bar y\) are the sample means. Such explicit formulation in terms of \(t_i\), \(y_i\) and of the sample means \(\bar t, \bar y\), are standard in regression analysis.</p>
-<div class="box example" id="ex-linefit"><div class="box-title">Example 4.2: least-squares line</div><div class="box-body"><p>For \(t=(-1,1,1.5,3,3.5)\T\) and \(y=(0.4,2.2,2.3,3.9,4.0)\T\) we get \(\bar t=1.6\), \(\bar y=2.56\),
+<div class="box example" id="ex-linefit"><div class="box-title">Example 4.2: least-squares line</div><div class="box-body"><p>For \(t=[{-1} \ \ 1 \ \ 1.5 \ \ 3 \ \ 3.5]\T\) and \(y=[0.4 \ \ 2.2 \ \ 2.3 \ \ 3.9 \ \ 4.0]\T\) we get \(\bar t=1.6\), \(\bar y=2.56\),
 \(\hat m=0.8244\), \(\hat q=1.2409\) and \(\norm{\hat\varepsilon}^2=0.1004\); one checks
 numerically that \(A\T\hat\varepsilon=0\) (Figure&nbsp;<a class="xref" href="#fig-linefit" data-ref="fig:linefit">4.2</a>).</p></div></div>
 <p>What about the case in which we are not happy with a first-order polynomial? For the model
@@ -302,12 +302,12 @@ Section&nbsp;<a class="xref" href="#sec-linsys" data-ref="sec:linsys">4.1</a>, w
   \bmat{y_1\\y_2}=\bmat{1&amp;1&amp;0\\0&amp;1&amp;1}\bmat{x_1\\x_2\\x_3},\qquad \rank(A)=2=m .
 \]</div>
 <p>The two rows are independent, so \(\Im(A)=\R^2\) and a solution exists for every \(y\). For
-instance, for \(y=(2,2)\T\) the equations \(x_1+x_2=2\) and \(x_2+x_3=2\) give \(x_1=x_3=2-x_2\).
-Choosing \(x_2=0\) yields the particular solution \(x_p=(2,0,2)\T\); moreover
-\(\Ker(A)=\spn\{(1,-1,1)\T\}\), with \(\dim\Ker(A)=n-\rank(A)=1\). Hence</p>
+instance, for \(y=[2 \ \ 2]\T\) the equations \(x_1+x_2=2\) and \(x_2+x_3=2\) give \(x_1=x_3=2-x_2\).
+Choosing \(x_2=0\) yields the particular solution \(x_p=[2 \ \ 0 \ \ 2]\T\); moreover
+\(\Ker(A)=\spn\{[1 \ \ {-1} \ \ 1]\T\}\), with \(\dim\Ker(A)=n-\rank(A)=1\). Hence</p>
 <div class="eq">\[
-  \mathcal S=\bigl\{(2,0,2)\T+\alpha\,(1,-1,1)\T:\ \alpha\in\R\bigr\}
-            =\bigl\{(2+\alpha,\,-\alpha,\,2+\alpha)\T:\ \alpha\in\R\bigr\},
+  \mathcal S=\bigl\{[2 \ \ 0 \ \ 2]\T+\alpha\,[1 \ \ {-1} \ \ 1]\T:\ \alpha\in\R\bigr\}
+            =\bigl\{[2+\alpha \ \ {-\alpha} \ \ 2+\alpha]\T:\ \alpha\in\R\bigr\},
 \]</div>
 <p>a line of solutions in \(\R^3\). Unlike in Example&nbsp;<a class="xref" href="#ex-underdet" data-ref="ex:underdet">4.1</a>, no choice of \(y\) makes the
 system inconsistent.</p></div></div>
@@ -351,15 +351,15 @@ Then \(Ad=y-y=0\), i.e. \(d\in\Ker(A)\). Since \((AA\T)^{-1}\) is symmetric,</p>
 the set \(\mathcal S\). All the solutions share the same component in \(\Im(A\T)\) and differ
 only in their component in \(\Ker(A)\), hence \(x_{\mathrm{ln}}=\Pi_{\Im(A\T)}x_p\) for any
 particular solution \(x_p\), and \(x_{\mathrm{ln}}=x_p\) only if \(x_p\perp\Ker(A)\). In
-Example&nbsp;<a class="xref" href="#ex-underdet-fullrow" data-ref="ex:underdet-fullrow">4.3</a>, \(x_p=(2,0,2)\T\) is not orthogonal to
-\(\Ker(A)=\spn\{(1,-1,1)\T\}\), since \((2,0,2)(1,-1,1)\T=4\). With \(AA\T=\bmat{2&amp;1\\1&amp;2}\) one
-finds \((AA\T)^{-1}y=\tfrac13(2,2)\T\) and</p>
+Example&nbsp;<a class="xref" href="#ex-underdet-fullrow" data-ref="ex:underdet-fullrow">4.3</a>, \(x_p=[2 \ \ 0 \ \ 2]\T\) is not orthogonal to
+\(\Ker(A)=\spn\{[1 \ \ {-1} \ \ 1]\T\}\), since \([2 \ \ 0 \ \ 2][1 \ \ {-1} \ \ 1]\T=4\). With \(AA\T=\bmat{2&amp;1\\1&amp;2}\) one
+finds \((AA\T)^{-1}y=\tfrac13[2 \ \ 2]\T\) and</p>
 <div class="eq">\[
-  x_{\mathrm{ln}}=A\T(AA\T)^{-1}y=\tfrac13(2,4,2)\T ,
+  x_{\mathrm{ln}}=A\T(AA\T)^{-1}y=\tfrac13[2 \ \ 4 \ \ 2]\T ,
 \]</div>
-<p>which is orthogonal to \((1,-1,1)\T\) and corresponds to \(\alpha=-\tfrac43\) in \(\mathcal S\).
+<p>which is orthogonal to \([1 \ \ {-1} \ \ 1]\T\) and corresponds to \(\alpha=-\tfrac43\) in \(\mathcal S\).
 Its norm \(\sqrt{8/3}\approx1.63\) is smaller than \(\norm{x_p}=\sqrt8\approx2.83\); indeed
-\(x_p=x_{\mathrm{ln}}+\tfrac43(1,-1,1)\T\), with \(\tfrac43(1,-1,1)\T\in\Ker(A)\).</p></div>
+\(x_p=x_{\mathrm{ln}}+\tfrac43[1 \ \ {-1} \ \ 1]\T\), with \(\tfrac43[1 \ \ {-1} \ \ 1]\T\in\Ker(A)\).</p></div>
 <p>The projector \(\Pi_{\Ker(A)}=I-A\T(AA\T)^{-1}A\) will play a central role in the MOESP
 algorithm (Chapter&nbsp;<a class="xref" href="ch8.html" data-ref="ch:moesp">8</a>), where it is used to &ldquo;remove&rdquo; the effect of the input from
 the output data.</p>
@@ -385,10 +385,10 @@ for the smallest perturbation of <em>both</em> \(A\) and \(y\) that makes the sy
 <div class="eq">\[
   \min_{\Delta A,\Delta y,x}\norm{\bmat{\Delta A&amp;\Delta y}}_F\quad\text{s.t.}\quad (A+\Delta A)x=y+\Delta y .
 \]</div>
-<p>The constraint says that \([A+\Delta A\;\;y+\Delta y]\) has the non-zero vector \((x,-1)\) in its
+<p>The constraint says that \([A+\Delta A\;\;y+\Delta y]\) has the non-zero vector \([x\T \ \ {-1}]\T\) in its
 kernel, i.e. it is rank deficient. By Theorem&nbsp;<a class="xref" href="ch3.html#thm-eym" data-ref="thm:eym">3.2</a> the closest rank-deficient matrix to
 \([A\;y]\in\R^{m\times(n+1)}\) is obtained by removing its smallest singular triplet. Hence,
-if \([A\;y]=\sum_{i=1}^{n+1}\sigma_iu_iv_i\T\) and \(v_{n+1}=(\bar v,\gamma)\) with
+if \([A\;y]=\sum_{i=1}^{n+1}\sigma_iu_iv_i\T\) and \(v_{n+1}=[\bar v\T \ \ \gamma]\T\) with
 \(\bar v\in\R^n\), \(\gamma\in\R\),</p>
 <div class="eq">\[
   \boxed{x_{\mathrm{TLS}}=-\frac{\bar v}{\gamma}},\qquad \bmat{\Delta A&amp;\Delta y}=-\sigma_{n+1}u_{n+1}v_{n+1}\T ,
@@ -401,7 +401,7 @@ distances of the points \((t_i,y_i)\) from the line, and its solution is the fir
 direction of the centred data (Section&nbsp;<a class="xref" href="ch3.html#sec-pca" data-ref="sec:pca">3.7</a>): the line passes through \((\bar t,\bar y)\)
 with the direction of \(v_1\). For the data of Example&nbsp;<a class="xref" href="#ex-linefit" data-ref="ex:linefit">4.2</a> this gives slope \(0.8283\) and
 intercept \(1.2347\), very close to LS because the errors are small
-(plain TLS on \([A\;y]\), which also perturbs the column of ones, gives \((0.8215,1.2534)\)). Figure&nbsp;<a class="xref" href="#fig-ls-tls" data-ref="fig:ls-tls">4.4</a> shows the geometry of the two criteria on data
+(plain TLS on \([A\;y]\), which also perturbs the column of ones, gives \(\hat x=[0.8215 \ \ 1.2534]\T\)). Figure&nbsp;<a class="xref" href="#fig-ls-tls" data-ref="fig:ls-tls">4.4</a> shows the geometry of the two criteria on data
 with larger errors, for which the difference between them is visible.</p></div>
 <figure class="fig" id="fig-ls-tls"><div class="fig-img"><img src="figures/fig-ls-tls.svg" alt="Figure 4.4" loading="lazy" style="width:528px"></div><figcaption><span class="fig-name">Figure 4.4:</span> Orthogonal regression on data with larger errors than in Example&nbsp;<a class="xref" href="#ex-linefit" data-ref="ex:linefit">4.2</a>: it
 minimizes the orthogonal distances (green) of the points from the line, whereas ordinary LS
@@ -432,7 +432,7 @@ values (those most sensitive to noise). Consequently:</p>
 <p>\(\lambda\) trades bias for variance: \(x_\lambda\) is biased, but can have a much smaller mean
 squared error than \(A\pinvsym y\). It is usually selected with validation data
 (Section&nbsp;<a class="xref" href="ch5.html#sec-validation" data-ref="sec:validation">5.4</a>). For the data of Example&nbsp;<a class="xref" href="#ex-linefit" data-ref="ex:linefit">4.2</a>: \(\lambda=0.01\) gives
-\((0.8253,1.2370)\), \(\lambda=1\) gives \((0.8768,0.9642)\), \(\lambda=10\) gives \((0.7724,0.4414)\).</p>
+\(x_\lambda=[0.8253 \ \ 1.2370]\T\), \(\lambda=1\) gives \(x_\lambda=[0.8768 \ \ 0.9642]\T\), \(\lambda=10\) gives \(x_\lambda=[0.7724 \ \ 0.4414]\T\).</p>
 <h2 id="sec-ls-numerics" class="sec"><span class="secnum">4.11</span> Numerical aspects</h2>
 <p>There are three standard ways of computing a LS solution with \(A\) of full column rank:</p>
 <ol><li><p><em>normal equations</em>: solve \(A\T Ax=A\T y\) (e.g. with a Cholesky factorization);

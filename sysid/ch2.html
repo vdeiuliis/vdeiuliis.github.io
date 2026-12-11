@@ -115,11 +115,11 @@ For the kernel we solve \(Ax=0\):</p>
 \iff x_1=x_2=-x_3 ,
 \]</div>
 <p>(the third equation is the sum of the first two). All solutions are
-\(x=(-x_3,-x_3,x_3)\T\), and choosing \(x_3=1\),</p>
+\(x=[{-x_3} \ \ {-x_3} \ \ x_3]\T\), and choosing \(x_3=1\),</p>
 <div class="eq">\[
   \Ker(A)=\spn\left\{\pmat{-1\\-1\\1}\right\}.
 \]</div>
-<p>Indeed, by <a class="xref" href="#eq-colcomb" data-ref="eq:colcomb">(2.1)</a>, \(A\,(-\alpha,-\alpha,\alpha)\T=-\alpha a_1-\alpha a_2+\alpha a_3=0\)
+<p>Indeed, by <a class="xref" href="#eq-colcomb" data-ref="eq:colcomb">(2.1)</a>, \(A\,[{-\alpha} \ \ {-\alpha} \ \ \alpha]\T=-\alpha a_1-\alpha a_2+\alpha a_3=0\)
 for every \(\alpha\in\R\): a vector of the kernel collects the coefficients of a vanishing
 linear combination of the columns.</p></div></div>
 <div class="thm thm-theorem" id="thm-ranknullity"><p><span class="thm-head"><span class="thm-name">Theorem 2.4</span> <span class="thm-title">(Rank&ndash;nullity, &ldquo;fundamental theorem&rdquo;)</span>.</span> For every \(A\in\R^{m\times n}\),</p>
@@ -148,7 +148,7 @@ For the left kernel, \(A\T x=0\) reads</p>
 <div class="eq">\[
 \bmat{1&amp;0&amp;0\\0&amp;1&amp;0}\bmat{x_1\\x_2\\x_3}=\bmat{0\\0}\iff x_1=x_2=0,
 \]</div>
-<p>so every \(v=(0,0,\alpha)\T\), \(\alpha\in\R\), belongs to the left kernel:
+<p>so every \(v=[0 \ \ 0 \ \ \alpha]\T\), \(\alpha\in\R\), belongs to the left kernel:
 \(\Ker(A\T)=\spn\{e_3\}\subseteq\R^3\), \(\dim\Ker(A\T)=1\). As shown in
 Figure&nbsp;<a class="xref" href="#fig-tall-example" data-ref="fig:tall-example">2.1</a>, \(\Im(A)\) and \(\Ker(A\T)\) are orthogonal and together they
 generate \(\R^3\).</p></div></div>
@@ -247,12 +247,12 @@ power series (polynomials, exponential,&hellip;),</p>
 <div class="box example" id="ex-modal"><div class="box-title">Example 2.3: a diagonalizable matrix with a repeated eigenvalue</div><div class="box-body"><p>Let \(M=\bmat{2&amp;1&amp;0\\0&amp;1&amp;0\\0&amp;0&amp;1}\), with \(p(\lambda)=(\lambda-2)(\lambda-1)^2\). For
 \(\lambda=1\), \(M-I=\bmat{1&amp;1&amp;0\\0&amp;0&amp;0\\0&amp;0&amp;0}\) has rank one, hence
 \(m_{\mathrm{geo}}(1)=3-1=2=m_{\mathrm{alg}}(1)\) and \(M\) is diagonalizable. Eigenvectors:
-\(r_1=(1,0,0)\T\) for \(\lambda_1=2\); \(r_2=(1,-1,0)\T\), \(r_3=(0,0,1)\T\) for \(\lambda_{2,3}=1\).
+\(r_1=[1 \ \ 0 \ \ 0]\T\) for \(\lambda_1=2\); \(r_2=[1 \ \ {-1} \ \ 0]\T\), \(r_3=[0 \ \ 0 \ \ 1]\T\) for \(\lambda_{2,3}=1\).
 Then</p>
 <div class="eq">\[
 R=\bmat{1&amp;1&amp;0\\0&amp;-1&amp;0\\0&amp;0&amp;1},\qquad L=R^{-1}=\bmat{1&amp;1&amp;0\\0&amp;-1&amp;0\\0&amp;0&amp;1},
 \]</div>
-<p>and one checks \(l_1\T M=(1,1,0)M=(2,2,0)=2\,l_1\T\) and \(M^k=2^k r_1l_1\T+r_2l_2\T+r_3l_3\T\).
+<p>and one checks \(l_1\T M=[1 \ \ 1 \ \ 0]M=[2 \ \ 2 \ \ 0]=2\,l_1\T\) and \(M^k=2^k r_1l_1\T+r_2l_2\T+r_3l_3\T\).
 <br>
 By contrast, the matrix \(J=\bmat{1&amp;1\\0&amp;1}\) has \(m_{\mathrm{alg}}(1)=2\) but
 \(m_{\mathrm{geo}}(1)=2-\rank(I-J)=1\): it is not diagonalizable and <a class="xref" href="#eq-modal" data-ref="eq:modal">(2.2)</a> does not
@@ -296,8 +296,8 @@ independent columns, \(R_1\) is nonsingular and \(\Im(Q_1)=\Im(A)\), \(\Im(Q_2)=
 \(A=LQ\T\) with \(L\) lower triangular, used for an efficient implementation of subspace
 methods in Section&nbsp;<a class="xref" href="ch8.html#sec-moesp-lq" data-ref="sec:moesp-lq">8.6</a>.</p>
 <div class="box example" id="example-2-4"><div class="box-title">Example 2.4: thin QR</div><div class="box-body"><p>For \(X=\bmat{1&amp;1\\1&amp;2\\1&amp;3\\1&amp;4}\) the Gram&ndash;Schmidt procedure gives
-\(q_1=\tfrac12(1,1,1,1)\T\), \(r_{11}=2\), \(r_{12}=q_1\T x_2=5\),
-\(\tilde q_2=x_2-5q_1=(-\tfrac32,-\tfrac12,\tfrac12,\tfrac32)\T\), \(r_{22}=\sqrt5\), so
+\(q_1=\tfrac12[1 \ \ 1 \ \ 1 \ \ 1]\T\), \(r_{11}=2\), \(r_{12}=q_1\T x_2=5\),
+\(\tilde q_2=x_2-5q_1=[{-\tfrac32} \ \ {-\tfrac12} \ \ \tfrac12 \ \ \tfrac32]\T\), \(r_{22}=\sqrt5\), so
 \(X=Q_1R_1\) with \(R_1=\bmat{2&amp;5\\0&amp;\sqrt5}\) (MATLAB may return \(-Q_1,-R_1\): the factorization
 is unique only up to the signs of the columns of \(Q_1\)).</p></div></div>
 <h2 id="s-2-7" class="sec"><span class="secnum">2.7</span> Some rank results used later</h2>

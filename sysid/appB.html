@@ -302,7 +302,7 @@ Kalman gain). Eliminating \(e(k)=y(k)-Cx(k)-Du(k)\) gives the <em>predictor form
 \(A(z)\leftrightarrow\det(zI-A)\) and \(C(z)\leftrightarrow\det(zI-A+KC)\) (both divided by \(z^n\)), and</p>
 <ul><li><p><strong>ARX</strong> corresponds to \(A-KC\) <em>nilpotent</em> (all eigenvalues in \(0\), i.e.       \(C(q)=1\)): in <a class="xref" href="#eq-app-arx-ss" data-ref="eq:app-arx-ss">(B.3)</a>, \(A_o-KC_o\) is the shift matrix with ones on the
       superdiagonal. The predictor \(\hat y(k|k-1)=[1-A(q)]y(k)+B(q)u(k)\) is then a finite
-      (deadbeat) filter of the data, which is why it is linear in the parameters;</p></li><li><p><strong>ARMAX</strong> corresponds to a general \(K\): in observer form, \(K=(a_1+c_1,\dots,a_n+c_n)\T\);</p></li><li><p><strong>OE</strong> corresponds to \(K=0\) in the state equation (the noise only enters the output
+      (deadbeat) filter of the data, which is why it is linear in the parameters;</p></li><li><p><strong>ARMAX</strong> corresponds to a general \(K\): in observer form, \(K=[a_1+c_1 \ \ \dots \ \ a_n+c_n]\T\);</p></li><li><p><strong>OE</strong> corresponds to \(K=0\) in the state equation (the noise only enters the output
       equation), i.e. the model \(x(k+1)=Ax+Bu\), \(y=Cx+Du+e\) of Chapter&nbsp;<a class="xref" href="ch8.html" data-ref="ch:moesp">8</a>;</p></li><li><p><strong>BJ</strong> requires an augmented state of dimension \(n_a+n_d\) (plant and noise
       dynamics are distinct), with a block-diagonal \(A\).</p></li></ul>
 <p><strong class="runin">From state space to polynomial models.</strong>  Given \(\{A,B,C,D\}\) (SISO),

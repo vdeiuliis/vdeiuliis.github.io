@@ -164,7 +164,7 @@ exactly as in Ho&ndash;Kalman (Algorithms&nbsp;<a class="xref" href="ch7.html#al
       the estimated \(A\): \(P(:,k+1)=A^kP(:,1)\).</p></li></ul>
 <p>For instance, the first-order system \(x(k+1)=0.5\,x(k)\), \(y(k)=x(k)\), \(x(0)=1\) has
 \(y(k)=0.5^k\); with \(s=\ell=2\), \(Y_{0,2,2}=\bmat{1&amp;0.5\\0.5&amp;0.25}\) is the Hankel matrix of
-Example&nbsp;<a class="xref" href="ch7.html#ex-hk-hand" data-ref="ex:hk-hand">7.1</a>, and the same computations give \(L=(1,0.5)\T\), \(P=(1,0.5)\), hence \(C=1\),
+Example&nbsp;<a class="xref" href="ch7.html#ex-hk-hand" data-ref="ex:hk-hand">7.1</a>, and the same computations give \(L=[1 \ \ 0.5]\T\), \(P=[1 \ \ 0.5]\), hence \(C=1\),
 \(A=0.5\) and \(x(0)=1\).</p>
 <div class="thm thm-remark" id="remark-8-1"><p><span class="thm-head"><span class="thm-name">Remark 8.1</span> <span class="thm-title">(What a single initial condition can excite)</span>.</span> The rank condition on \(X_{0,\ell}\) concerns the pair \((A,x(0))\), i.e. a system with a single
 &ldquo;input&rdquo; \(x(0)\). If \(x(0)\) has no component along some natural mode (\(l_i\T x(0)=0\)), or if
@@ -209,7 +209,9 @@ projector onto the kernel of \(U_{0,s,\ell}\),</p>
 <div class="eq" id="eq-proj">\[\Pip=\Pi_{\Ker(U_{0,s,\ell})}=I_\ell-U_{0,s,\ell}\T\bigl(U_{0,s,\ell}U_{0,s,\ell}\T\bigr)^{-1}U_{0,s,\ell}\in\R^{\ell\times\ell}, \tag{8.4}\]</div>
 <p>which exists if \(U_{0,s,\ell}\) has full row rank \(sp\) (Section&nbsp;<a class="xref" href="ch4.html#sec-leastnorm" data-ref="sec:leastnorm">4.8</a>). \(\Pip\) projects
 onto \(\Ker(U_{0,s,\ell})\), the orthogonal complement of the row space \(\Im(U_{0,s,\ell}\T)\).
-Since \(U_{0,s,\ell}\Pip=U-UU\T(UU\T)^{-1}U=0\), we get:</p>
+When no confusion arises, we write \(U\) and \(Y\) for \(U_{0,s,\ell}\) and \(Y_{0,s,\ell}\) (the
+matrices of singular vectors always carry a subscript, e.g. \(U_n\)). Since
+\(U\Pip=U-UU\T(UU\T)^{-1}U=0\), we get:</p>
 <div class="eq" id="eq-YPi">\[Y_{0,s,\ell}\Pip=\Obs_sX_{0,\ell}\Pip+\Toe_s\underbrace{U_{0,s,\ell}\Pip}_{0}=\Obs_sX_{0,\ell}\Pip . \tag{8.5}\]</div>
 <p>The input has disappeared, and \(Y_{0,s,\ell}\Pip\) has the same structure as the autonomous
 case: \(\Obs_s\) multiplied by &ldquo;something&rdquo;, that is matrix \(X_{0,\ell}\Pip\). We only have to check that the &ldquo;something&rdquo;
@@ -299,18 +301,20 @@ cannot simply be collected on the right. The tool to do it is the Kronecker prod
 <p>For \(P\in\R^{b\times c}\), \(\vect(P)\in\R^{bc}\) stacks the columns of \(P\) one below the other.</p></div>
 <p>The two properties we need are</p>
 <div class="eq" id="eq-kron">\[\vect(NPM)=(M\T\otimes N)\,\vect(P),\qquad (M_1M_2)\otimes(N_1N_2)=(M_1\otimes N_1)(M_2\otimes N_2) \tag{8.8}\]</div>
-<p>(for conformable dimensions). For example, with \(P=\bmat{p_1&amp;p_2}\) (two columns) and
-\(M=\bmat{m_1\\ m_2}\) (two scalars),</p>
+<p>(for conformable dimensions).</p>
+<p>The first property is exactly what is needed for the term \(CA^{k-\tau-1}Bu(\tau)\) of the
+output. Writing \(B\) by columns and \(u(\tau)\) by components,</p>
 <div class="eq">\[
-  NPM=N\bmat{p_1&amp;p_2}\bmat{m_1\\ m_2}=m_1Np_1+m_2Np_2
-  =\bmat{m_1N&amp;m_2N}\bmat{p_1\\ p_2}=(M\T\otimes N)\vect(P).
+  B=\bmat{b_1&amp;b_2&amp;\cdots&amp;b_p},\qquad u(\tau)=\bmat{u_1(\tau)&amp;u_2(\tau)&amp;\cdots&amp;u_p(\tau)}\T,
 \]</div>
-<p>Apply the first property to each term of the output, noting that a vector is equal to its
-own vectorization:</p>
-<div class="eq">\[
-  CA^{k-\tau-1}Bu(\tau)=\vect\bigl(\underbrace{CA^{k-\tau-1}}_{N}\,\underbrace{B}_{P}\,\underbrace{u(\tau)}_{M}\bigr)
-  =\bigl(u\T(\tau)\otimes CA^{k-\tau-1}\bigr)\vect(B),
-\]</div>
+<p>we have \(Bu(\tau)=\sum_{j=1}^pu_j(\tau)\,b_j\) and therefore</p>
+<div class="eq">\begin{align*}
+  CA^{k-\tau-1}Bu(\tau)&amp;=\sum_{j=1}^pu_j(\tau)\,CA^{k-\tau-1}b_j
+  =\bmat{u_1(\tau)CA^{k-\tau-1}&amp;\cdots&amp;u_p(\tau)CA^{k-\tau-1}}\bmat{b_1\\ \vdots\\ b_p}\\
+  &amp;=\bigl(u\T(\tau)\otimes CA^{k-\tau-1}\bigr)\vect(B),
+\end{align*}</div>
+<p>which is the first property in <a class="xref" href="#eq-kron" data-ref="eq:kron">(8.8)</a> with \(N=CA^{k-\tau-1}\), \(P=B\), \(M=u(\tau)\) (a
+vector is equal to its own vectorization). In the same way, with \(N=I_q\), \(P=D\), \(M=u(k)\),</p>
 <div class="eq">\[
   Du(k)=\vect\bigl(I_qDu(k)\bigr)=\bigl(u\T(k)\otimes I_q\bigr)\vect(D).
 \]</div>
@@ -374,7 +378,7 @@ noise (\(x(0)=0\), no noise, \(s=10\)), the singular values of \(Y\Pip/\sqrt N\)
 \(4.636,\ 1.929,\ 0.891,\ 0.355\) followed by values of the order of \(10^{-15}\): the order is
 exactly revealed and the identified eigenvalues coincide with the true ones to machine
 precision. For the \(2\times2\) MIMO system of Chapter&nbsp;<a class="xref" href="ch7.html" data-ref="ch:hokalman">7</a> (fourth exercise, \(n=3\),
-\(D\neq0\)), excited by \(N=400\) samples of white noise from \(x(0)=(1,-1,0.5)\T\) and with \(s=8\),
+\(D\neq0\)), excited by \(N=400\) samples of white noise from \(x(0)=[1 \ \ {-1} \ \ 0.5]\T\) and with \(s=8\),
 the singular values of \(Y\Pip\) are \(102.2,\ 60.3,\ 13.7\) followed by values below \(10^{-13}\);
 the estimated eigenvalues are exactly \(0.8\pm0.2j\), \(0.5\), the estimate of \(D\) (which is
 invariant) is \(\bmat{0&amp;0.5\\0&amp;0}\) up to \(10^{-14}\), and the output simulated with the estimated
@@ -388,13 +392,19 @@ matrix:</p>
 <div class="eq" id="eq-lq">\[\bmat{U_{0,s,\ell}\\ Y_{0,s,\ell}}=\bmat{L_{11}&amp;0\\ L_{21}&amp;L_{22}}\bmat{Q_1\\ Q_2},\qquad
   L_{11}\in\R^{sp\times sp},\ L_{22}\in\R^{sq\times sq}, \tag{8.10}\]</div>
 <p>where the \(L_{ij}\) are lower triangular (block) factors and \(\bmat{Q_1\\ Q_2}\) has orthonormal
-rows. Then \(U=L_{11}Q_1\) with \(L_{11}\) nonsingular (full row rank of \(U\)), so the rows of \(Q_1\)
-span the row space of \(U\) and \(\Pip=I-Q_1\T Q_1\). Since \(Q_2Q_1\T=0\) and \(Q_1Q_1\T=I\),</p>
+rows. Reading <a class="xref" href="#eq-lq" data-ref="eq:lq">(8.10)</a> by block rows,</p>
 <div class="eq">\[
-  Y\Pip=(L_{21}Q_1+L_{22}Q_2)(I-Q_1\T Q_1)=L_{21}(Q_1-Q_1)+L_{22}Q_2=L_{22}Q_2 .
+  U_{0,s,\ell}=L_{11}Q_1,\qquad Y_{0,s,\ell}=L_{21}Q_1+L_{22}Q_2,
 \]</div>
-<p>Because \(Q_2\) has orthonormal rows, if \(L_{22}=U\Sigma V_L\T\) then \(Y\Pip=U\Sigma(Q_2\T V_L)\T\) is an
-SVD of \(Y\Pip\): <em>the left singular vectors and the singular values of \(Y\Pip\) are those
+<p>with \(L_{11}\) nonsingular (full row rank of \(U_{0,s,\ell}\)): the rows of \(Q_1\) span the row
+space of \(U_{0,s,\ell}\), and therefore \(\Pip=I_\ell-Q_1\T Q_1\). Since \(Q_2Q_1\T=0\) and
+\(Q_1Q_1\T=I\),</p>
+<div class="eq">\[
+  Y_{0,s,\ell}\Pip=(L_{21}Q_1+L_{22}Q_2)(I_\ell-Q_1\T Q_1)=L_{21}(Q_1-Q_1)+L_{22}Q_2=L_{22}Q_2 .
+\]</div>
+<p>Because \(Q_2\) has orthonormal rows, if \(L_{22}=U_L\Sigma V_L\T\) then
+\(Y_{0,s,\ell}\Pip=U_L\Sigma(Q_2\T V_L)\T\) is an SVD of \(Y_{0,s,\ell}\Pip\): <em>the left singular
+vectors and the singular values of \(Y_{0,s,\ell}\Pip\) are those
 of the small \(sq\times sq\) matrix \(L_{22}\)</em>, and \(Q\) never needs to be stored. In MATLAB:</p>
 <div class="code" data-lang="matlab"><div class="code-head"><span class="code-lang">MATLAB</span><span class="code-title"></span><span class="code-btns"><button class="code-btn copy" title="Copy">Copy</button></span></div><pre><code class="hl"><span class="n">Lf</span><span class="w">  </span><span class="p">=</span><span class="w"> </span><span class="nb">triu</span><span class="p">(</span><span class="nb">qr</span><span class="p">([</span><span class="n">U</span><span class="p">;</span><span class="w"> </span><span class="n">Y</span><span class="p">]</span><span class="o">&#39;</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">))</span><span class="o">&#39;</span><span class="p">;</span><span class="w">        </span><span class="c">% lower-triangular factor of [U; Y] = Lf*Q</span><span class="w"></span>
 <span class="n">L22</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">Lf</span><span class="p">(</span><span class="n">s</span><span class="o">*</span><span class="n">p</span><span class="o">+</span><span class="mi">1</span><span class="p">:</span><span class="k">end</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="o">*</span><span class="n">p</span><span class="o">+</span><span class="mi">1</span><span class="p">:</span><span class="k">end</span><span class="p">);</span><span class="w">     </span><span class="c">% Y*Pi_Ker(U) = L22*Q2</span><span class="w"></span>
@@ -422,29 +432,36 @@ exactly revealed. However, it is revealed <em>asymptotically</em>, for \(\ell\to
       state sequence (the noise does not enter the state equation);</p></li><li><p>the signals are ergodic, so that sample averages converge to expectations:
       \(\frac1\ell V_{0,s,\ell}V_{0,s,\ell}\T\to\sigma^2I_{sq}\),
       \(\frac1\ell V_{0,s,\ell}U_{0,s,\ell}\T\to0\), \(\frac1\ell V_{0,s,\ell}X_{0,\ell}\T\to0\);</p></li><li><p>the rank condition <a class="xref" href="#eq-rank-cond" data-ref="eq:rank-cond">(8.6)</a> holds, uniformly: \(\lim\frac1\ell X\Pip X\T\succ0\).</p></li></ul>
-<div class="thm thm-theorem" id="thm-moesp-noise"><p><span class="thm-head"><span class="thm-name">Theorem 8.6</span> <span class="thm-title">(Verhaegen and Verdult, Theorem 9.2)</span>.</span> Under the above assumptions,</p>
+<div class="thm thm-theorem" id="thm-moesp-noise"><p><span class="thm-head"><span class="thm-name">Theorem 8.6</span> <span class="thm-title">(Verhaegen and Verdult [<a class="cite" href="references.html#bib-VerhaegenVerdult" data-cite="VerhaegenVerdult">1</a>, Theorem&nbsp;9.2])</span>.</span> Under the above assumptions,</p>
 <div class="eq">\[
   \lim_{\ell\to\infty}\frac1\ell\,Y_{0,s,\ell}\Pip\,Y_{0,s,\ell}\T
   =\bmat{U_n&amp;\bar U_n}\bmat{\Sigma_n^2+\sigma^2I_n&amp;0\\0&amp;\sigma^2I_{sq-n}}\bmat{U_n\T\\ \bar U_n\T},
 \]</div>
 <p>where \(\Obs_s\bigl(\lim\frac1\ell X\Pip X\T\bigr)\Obs_s\T=U_n\Sigma_n^2U_n\T\) is the (rank \(n\))
-noise-free part. Consequently \(\Im(U_n)=\Im(\Obs_s)\): the \(n\) dominant left singular vectors of
-\(Y\Pip\) still span the column space of the extended observability matrix.</p></div>
-<details class="proof" open><summary>Sketch.</summary><div class="proof-body"><p>Since \(\Pip\) is symmetric and idempotent, \(Y\Pip Y\T=(Y\Pip)(Y\Pip)\T\). Expanding,</p>
-<div class="eq">\begin{multline*}
-  \tfrac1\ell Y\Pip Y\T=\Obs_s\bigl(\tfrac1\ell X\Pip X\T\bigr)\Obs_s\T\\
-  +\Obs_s\bigl(\tfrac1\ell X\Pip V\T\bigr)+\bigl(\tfrac1\ell V\Pip X\T\bigr)\Obs_s\T+\tfrac1\ell V\Pip V\T .
-\end{multline*}</div>
-<p>With \(\Pip=I-U\T(UU\T)^{-1}U\) and the ergodicity assumptions,</p>
+noise-free part. Consequently \(\Im(U_n)=\Im(\Obs_s)\): asymptotically, the \(n\) dominant left
+singular vectors of \(Y\Pip\) still span the column space of the extended observability matrix.</p></div>
+<details class="proof" open><summary>Sketch of proof.</summary><div class="proof-body"><p>Dropping the subscripts, the projected data equation reads \(Y\Pip=\Obs_sX\Pip+V\Pip\). Since
+\(\Pip\) is symmetric and idempotent, \(Y\Pip Y\T=(Y\Pip)(Y\Pip)\T\) and, expanding,</p>
 <div class="eq">\[
-  \tfrac1\ell XV\T\to0,\qquad \tfrac1\ell XU\T\bigl(\tfrac1\ell UU\T\bigr)^{-1}\tfrac1\ell UV\T\to0,
+  \tfrac1\ell Y\Pip Y\T=\Obs_s\bigl(\tfrac1\ell X\Pip X\T\bigr)\Obs_s\T
+  +\Obs_s\bigl(\tfrac1\ell X\Pip V\T\bigr)+\bigl(\tfrac1\ell V\Pip X\T\bigr)\Obs_s\T+\tfrac1\ell V\Pip V\T .
 \]</div>
-<p>so the cross terms vanish, while</p>
+<p>With \(\Pip=I-U\T(UU\T)^{-1}U\), the cross terms are</p>
+<div class="eq">\[
+  \tfrac1\ell X\Pip V\T=\tfrac1\ell XV\T-\tfrac1\ell XU\T\bigl(\tfrac1\ell UU\T\bigr)^{-1}\tfrac1\ell UV\T\to0,
+\]</div>
+<p>because \(\frac1\ell XV\T\to0\) and \(\frac1\ell UV\T\to0\) by ergodicity, while \(\frac1\ell UU\T\)
+converges to a nonsingular matrix (a consequence of the uniform rank condition). In the same
+way, the noise term is</p>
 <div class="eq">\[
   \tfrac1\ell V\Pip V\T=\tfrac1\ell VV\T-\tfrac1\ell VU\T\bigl(\tfrac1\ell UU\T\bigr)^{-1}\tfrac1\ell UV\T\to\sigma^2I_{sq}.
 \]</div>
-<p>Writing the noise-free part as \(U_n\Sigma_n^2U_n\T\) and \(\sigma^2I=\sigma^2(U_nU_n\T+\bar U_n\bar U_n\T)\)
-gives the result.</p><span class="qed">&#8718;</span></div></details>
+<p>Hence the limit is \(\Obs_s\bigl(\lim\frac1\ell X\Pip X\T\bigr)\Obs_s\T+\sigma^2I_{sq}\). The first term
+is symmetric, positive semidefinite and of rank \(n\), with column space \(\Im(\Obs_s)\) (because
+\(\Obs_s\) has full column rank and \(\lim\frac1\ell X\Pip X\T\succ0\)): its eigendecomposition is
+\(U_n\Sigma_n^2U_n\T\), with \(\Im(U_n)=\Im(\Obs_s)\). Completing \(U_n\) to an orthogonal matrix
+\(\bmat{U_n&amp;\bar U_n}\) and writing \(\sigma^2I_{sq}=\sigma^2(U_nU_n\T+\bar U_n\bar U_n\T)\) gives the
+result.</p><span class="qed">&#8718;</span></div></details>
 <p><strong class="runin">Consequences.</strong></p>
 <ul><li><p>The <em>same algorithm</em> as in the deterministic case (Algorithm&nbsp;<a class="xref" href="#alg-moesp" data-ref="alg:moesp">8.1</a>) can be
       used: the estimates of \(A\) and \(C\) are (asymptotically) unbiased and consistent, up to
@@ -474,12 +491,6 @@ Theorem&nbsp;<a class="xref" href="#thm-moesp-noise" data-ref="thm:moesp-noise">
 <div class="widget" id="w-moesp" data-widget="moesp"></div>
 <h2 id="s-8-8" class="sec"><span class="secnum">8.8</span> Summary and limitations</h2>
 <div class="center"><div class="tablewrap"><table class="tbl"><thead><tr><th class="ap"></th><th class="ap">Ho&ndash;Kalman / Kung</th><th class="ap">MOESP (ordinary)</th></tr></thead><tbody><tr><td class="ap">data</td><td class="ap">impulse response (Markov parameters)</td><td class="ap">general PE input and output</td></tr><tr><td class="ap">key matrix</td><td class="ap">\(H_{s,\ell}=\Obs_s\Rch_\ell\)</td><td class="ap">\(Y\Pip=\Obs_sX\Pip\) (via LQ)</td></tr><tr><td class="ap">\(A\), \(C\)</td><td class="ap">shift invariance of \(L=U_n\Sigma_n^{1/2}\)</td><td class="ap">shift invariance of \(L=U_n\)</td></tr><tr><td class="ap">\(B\), \(D\)</td><td class="ap">first block column of \(P\), \(W(0)\)</td><td class="ap">linear LS (Kronecker/vec)</td></tr><tr><td class="ap">noise</td><td class="ap">SVD truncation (heuristic)</td><td class="ap">white output noise: consistent</td></tr><tr><td class="ap">MIMO</td><td class="ap">yes</td><td class="ap">yes</td></tr></tbody></table></div></div>
-<p>What we have <em>not</em> seen: if the output noise is colored, or if there is process noise
-(\(x(k+1)=Ax+Bu+w\)), then \(\frac1\ell V\Pip V\T\) does not converge to a multiple of the identity
-and ordinary MOESP gives <em>biased</em> estimates of \(\Im(\Obs_s)\). The remedy is to use
-<em>instrumental variables</em> built from past inputs (PI-MOESP) or past inputs and outputs
-(PO-MOESP), which are uncorrelated with the future noise; see Chapter&nbsp;9 of Verhaegen and
-Verdult [<a class="cite" href="references.html#bib-VerhaegenVerdult" data-cite="VerhaegenVerdult">1</a>] and the book by Katayama [<a class="cite" href="references.html#bib-Katayama" data-cite="Katayama">13</a>].</p>
 <h2 id="s-8-9" class="sec"><span class="secnum">8.9</span> Exercises</h2>
 <div class="exercise" id="exercise-8-1"><p><span class="thm-head"><span class="ex-name">Exercise 8.1</span>.</span> Write the data equation <a class="xref" href="#eq-data-eq" data-ref="eq:data-eq">(8.3)</a> explicitly for \(s=3\) and a SISO system, and verify
 by direct computation that \(\Toe_3U_{0,3,\ell}\) has the claimed structure.</p></div>
@@ -736,18 +747,27 @@ Ah, Bh, Ch, Dh, x0h, sv = moesp(u, y, s, n=4)         # method="lq" by default
 print(np.sort_complex(np.linalg.eigvals(Ah)))
 uv = rng.standard_normal((N, 1))
 print(fit_percent(simulate_ss(A, B, C, D, uv), simulate_ss(Ah, Bh, Ch, Dh, uv)))</textarea></div>
-<details class="box advanced"><summary><span class="adv-label">Further Study:</span> PI/PO-MOESP, N4SID, CVA and the innovation form</summary><div class="box-body"><p><em>Innovation form.</em> With process and measurement noise, every stationary LTI system with
-rational spectrum admits the <em>innovation (Kalman) form</em>
+<details class="box advanced"><summary><span class="adv-label">Further Study:</span> PI/PO-MOESP, N4SID, CVA and the innovation form</summary><div class="box-body"><p><em>Beyond white output noise.</em> If the output noise is colored, or if there is process
+noise (\(x(k+1)=Ax+Bu+w\)), then \(\frac1\ell V\Pip V\T\) does not converge to a multiple of the
+identity and ordinary MOESP gives <em>biased</em> estimates of \(\Im(\Obs_s)\). The general model in
+this case is the <em>innovation (Kalman) form</em>: every stationary LTI system with process and
+measurement noise and rational spectrum admits the representation
 \(x(k+1)=Ax(k)+Bu(k)+Ke(k)\), \(y(k)=Cx(k)+Du(k)+e(k)\), where \(e\) is the (white) innovation and \(K\)
 the steady-state Kalman gain. The output-error assumption of this chapter corresponds to
 \(K=0\); ARX models correspond to a particular \(K\) (deadbeat observer, Appendix&nbsp;<a class="xref" href="appB.html" data-ref="app:polynomial">B</a>).</p>
-<p><em>Instrumental variables.</em> Split the data into &ldquo;past&rdquo; and &ldquo;future&rdquo; Hankel matrices
-\(U_p,Y_p\) and \(U_f,Y_f\). In PO-MOESP the future data equation \(Y_f=\Obs_sX_f+\Toe_sU_f+\text{noise}\)
-is projected onto \(\Ker(U_f)\) and then multiplied by \(Z\T=[U_p\T\;Y_p\T]\): since the future
-noise is uncorrelated with past data, \(\lim\frac1\ell Y_f\Pip_{U_f}Z\T=\Obs_s\lim\frac1\ell X_f\Pip_{U_f}Z\T\)
-has rank \(n\) and column space \(\Im(\Obs_s)\) for <em>colored</em> noise and process noise alike.
-In practice this is implemented by an LQ factorization of \([U_f;Z;Y_f]\)
-[<a class="cite" href="references.html#bib-VerhaegenVerdult" data-cite="VerhaegenVerdult">1</a>, <a class="cite" href="references.html#bib-Katayama" data-cite="Katayama">13</a>].</p>
+<p><em>Instrumental variables.</em> The remedy is to correlate the data with <em>instrumental
+variables</em> that are uncorrelated with the future noise, built from past data. Split the data
+into &ldquo;past&rdquo; and &ldquo;future&rdquo; Hankel matrices \(U_p,Y_p\) and \(U_f,Y_f\), and project the future
+data equation \(Y_f=\Obs_sX_f+\Toe_sU_f+\text{noise}\) onto \(\Ker(U_f)\):</p>
+<ul><li><p>in <em>PI-MOESP</em> (past inputs) the instruments are \(Z=U_p\); this handles colored
+      measurement noise that is uncorrelated with the input, but not process noise;</p></li><li><p>in <em>PO-MOESP</em> (past outputs) the instruments are \(Z=\bmat{U_p\\ Y_p}\); since the
+      future noise is uncorrelated with past data,
+      \(\lim\frac1\ell Y_f\Pip_{U_f}Z\T=\Obs_s\lim\frac1\ell X_f\Pip_{U_f}Z\T\) has rank \(n\) and column
+      space \(\Im(\Obs_s)\) for colored measurement noise and process noise alike, i.e. for
+      the innovation form.</p></li></ul>
+<p>In practice both are implemented by an LQ factorization of \([U_f;Z;Y_f]\), as in
+Section&nbsp;<a class="xref" href="#sec-moesp-lq" data-ref="sec:moesp-lq">8.6</a>; see Chapter&nbsp;9 of Verhaegen and Verdult [<a class="cite" href="references.html#bib-VerhaegenVerdult" data-cite="VerhaegenVerdult">1</a>] and the
+book by Katayama [<a class="cite" href="references.html#bib-Katayama" data-cite="Katayama">13</a>].</p>
 <p><em>N4SID and CVA.</em> Van Overschee and De Moor [<a class="cite" href="references.html#bib-VanOverschee" data-cite="VanOverschee">9</a>] showed that MOESP, N4SID
 and CVA (canonical variate analysis, Larimore) are special cases of a unified algorithm in
 which the SVD is applied to \(W_1\,\mathcal O\,W_2\), the oblique projection \(\mathcal O\) of \(Y_f\)
