@@ -28,7 +28,7 @@ An introductory course on control theory and on machine learning and system iden
 
 Filtering theory for linear and nonlinear systems, parameter estimation, stochastic realization, an introduction to subspace methods for linear systems, and machine learning for control.
 
-[Interactive lecture notes](/sysid/) are available for the system identification and data analysis part of the course.
+[Interactive lecture notes](/sysid/) are available for the model identification (+ data analysis) part of the course.
 
 ### Robotica industriale (Industrial Robotics)
 *University of L'Aquila*  
