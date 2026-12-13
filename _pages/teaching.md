@@ -28,11 +28,13 @@ An introductory course on control theory and on machine learning and system iden
 
 Filtering theory for linear and nonlinear systems, parameter estimation, stochastic realization, an introduction to subspace methods for linear systems, and machine learning for control.
 
+[Interactive lecture notes](/sysid/) are available for the system identification and data analysis part of the course.
+
 ### Robotica industriale (Industrial Robotics)
 *University of L'Aquila*  
 20 hours (2 CFU) out of 90 — A.Y. 2025/2026; 30 hours (3 CFU) out of 90 — A.Y. 2024/2025
 
-Modeling, analysis, simulation and control of industrial robots. Course material is available on the [website of Prof. Costanzo Manes](http://ing.univaq.it/manes/Didattica_Teoria_dei_Sistemi/Teoria_dei_Sistemi_Manes.html).
+Modeling, analysis, simulation and control of industrial robots. Course material is available on the [website of Prof. Costanzo Manes](https://ing.univaq.it/manes/Didattica_Robotica_Industriale/Robotica_Industriale_Industrial_Robotics.html).
 
 ### Teoria dei sistemi (Systems Theory)
 *University of L'Aquila* · B.Sc. in Information Engineering  
